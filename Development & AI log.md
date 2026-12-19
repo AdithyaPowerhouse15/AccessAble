@@ -37,6 +37,9 @@ Generates editable draft descriptions for uploaded images locally in the browser
 **E. Clear Writing**
 Uses deterministic JavaScript text rules to replace selected complex words/phrases and format sentences, automatically generating a simplified draft when the input has more than three non-empty lines[cite: 5].
 
+**F. Translator**
+Translates text between supported languages with auto-detect, language swap, copy, and read-aloud support using a public translation endpoint (requires internet).
+
 ### 4. AI Usage and Development
 
 AI assistance was used throughout development to:
