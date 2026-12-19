@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AccessAble — Make information easier for everyone</title>
+<style>
+:root{--bg:#f4f7fb;--ink:#172033;--muted:#64748b;--brand:#3157d5;--brand2:#203fae;--card:#fff;--line:#dce4ef;--soft:#edf2ff;--good:#087443;--warn:#a45b00;--bad:#b42318}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:linear-gradient(120deg,#172e75,#3157d5);color:white;padding:34px 22px 28px}
+.wrap{max-width:1120px;margin:auto}header .eyebrow{font-size:12px;letter-spacing:.13em;text-transform:uppercase;opacity:.8;font-weight:700}h1{font-size:clamp(28px,5vw,42px);margin:7px 0 4px;letter-spacing:-.035em}.tagline{font-size:clamp(16px,2.2vw,20px);font-weight:700;color:#fff;margin:0 0 8px;opacity:.95}header p{margin:0;max-width:650px;color:#e0e8ff}
+main{max-width:1120px;margin:24px auto;padding:0 18px 48px}.intro{display:flex;justify-content:space-between;align-items:end;gap:18px;margin:0 0 18px}.intro h2{font-size:22px;margin:0}.intro p{margin:3px 0 0;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.card{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:20px;box-shadow:0 5px 18px #1b31500a;min-width:0}.card.wide{grid-column:1/-1}.cardhead{display:flex;gap:12px;align-items:center;margin-bottom:12px}.num{width:32px;height:32px;border-radius:10px;background:var(--soft);color:var(--brand);display:grid;place-items:center;font-weight:800}.card h3{font-size:18px;margin:0}.sub{color:var(--muted);font-size:13px;margin:2px 0 0}
+label{display:block;font-size:13px;font-weight:700;margin:12px 0 6px}textarea,input[type=text],input[type=color],select{width:100%;border:1px solid #cbd5e1;border-radius:10px;padding:11px 12px;font:inherit;background:white;color:var(--ink)}input[type=range]{width:100%;accent-color:var(--brand);margin-top:8px}textarea{min-height:115px;resize:vertical}button{border:0;border-radius:10px;background:var(--brand);color:white;padding:10px 14px;font:inherit;font-weight:700;cursor:pointer}button:hover{background:var(--brand2)}button.secondary{background:#e9eefb;color:#263f9d}button.ghost{background:#f1f5f9;color:#334155}button:disabled{opacity:.55;cursor:not-allowed}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.status{font-size:13px;color:var(--muted);margin-top:9px;min-height:20px}.status.good{color:var(--good)}.status.warn{color:var(--warn)}.status.bad{color:var(--bad)}
+.drop{border:1.5px dashed #9aabd0;background:#f8faff;border-radius:13px;padding:17px;text-align:center;cursor:pointer}.drop strong{display:block}.drop small{color:var(--muted)}.preview{display:none;max-width:100%;max-height:240px;object-fit:contain;border-radius:10px;margin:13px auto 4px}.meter{height:8px;background:#e9eef7;border-radius:20px;overflow:hidden;margin-top:10px;display:none}.meter span{height:100%;width:0;display:block;background:#4266dc;transition:width .2s}
+.pill{display:inline-block;border-radius:99px;padding:3px 9px;background:#edf2ff;color:#2948b5;font-size:11px;font-weight:800;letter-spacing:.04em}.twocol{display:grid;grid-template-columns:1fr 1fr;gap:10px}.sample{border-radius:12px;padding:14px;margin-top:10px;min-height:65px;display:flex;align-items:center}
+footer{max-width:1120px;margin:0 auto;padding:0 18px 28px;color:var(--muted);font-size:12px}
+@media(max-width:720px){.grid{grid-template-columns:1fr}.card.wide{grid-column:auto}.intro{display:block}.twocol{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="eyebrow">Accessible tools • simple by design</div><h1>AccessAble</h1><div class="tagline">To make the Disabled, Able</div><p>Make information easier to read, hear and understand. A collection of practical accessibility tools that work right in your browser.</p></div></header>
+<main>
+<div class="intro"><div><h2>Your accessibility toolkit</h2><p>Choose a tool and try it with your own content.</p></div><span class="pill">NO ACCOUNT REQUIRED</span></div>
+<div class="grid">
+<section class="card">
+<div class="cardhead"><span class="num">01</span><div><h3>Read aloud</h3><p class="sub">Listen to text instead of reading it.</p></div></div>
+<label for="readText">Text to read</label><textarea id="readText" placeholder="Paste or type text here..."></textarea>
+<div class="twocol">
+  <div>
+    <label for="voiceSelect">Voice</label>
+    <select id="voiceSelect"><option value="">Loading available voices...</option></select>
+  </div>
+  <div>
+    <label for="rateInput">Speed (<span id="rateVal">1.0x</span>)</label>
+    <input id="rateInput" type="range" min="0.6" max="1.6" step="0.1" value="1">
+  </div>
+</div>
+<div class="actions"><button id="speakBtn">Read aloud</button><button class="secondary" id="pauseBtn">Pause</button><button class="ghost" id="stopBtn">Stop</button></div><div class="status" id="speechStatus" aria-live="polite"></div>
+</section>
+<section class="card">
+<div class="cardhead"><span class="num">02</span><div><h3>Live captions</h3><p class="sub">Turn supported microphone speech into text.</p></div></div>
+<p class="sub">Speech recognition support depends on your browser and may require an internet connection.</p>
+<label for="captionLang">Language</label>
+<select id="captionLang">
+  <option value="en-US">English (US)</option>
+  <option value="en-GB">English (UK)</option>
+  <option value="en-IN">English (India)</option>
+  <option value="hi-IN">Hindi (India)</option>
+  <option value="te-IN">Telugu (India)</option>
+  <option value="ta-IN">Tamil (India)</option>
+  <option value="es-ES">Spanish</option>
+  <option value="fr-FR">French</option>
+  <option value="de-DE">German</option>
+</select>
+<label for="captionText">Live transcript</label><textarea id="captionText" placeholder="Your recognised speech will appear here..." aria-live="polite"></textarea>
+<div class="actions"><button id="captionStart">Start captions</button><button class="secondary" id="captionStop" disabled>Stop captions</button><button class="ghost" id="captionClear">Clear captions</button></div><div class="status" id="captionStatus" aria-live="polite"></div>
+</section>
+<section class="card">
+<div class="cardhead"><span class="num">03</span><div><h3>Colour contrast checker</h3><p class="sub">Check whether text is readable against a background.</p></div></div>
+<div class="twocol"><div><label for="fg">Text colour</label><input id="fg" type="color" value="#172033"></div><div><label for="bgc">Background colour</label><input id="bgc" type="color" value="#ffffff"></div></div>
+<div class="sample" id="contrastPreview">The quick brown fox jumps over the lazy dog.</div>
+<div id="contrastResult" class="status" aria-live="polite"></div>
+</section>
+<section class="card">
+<div class="cardhead"><span class="num">04</span><div><h3>Image alt-text generator</h3><p class="sub">Create a first-draft description from an uploaded image.</p></div></div>
+<div class="drop" id="dropzone" tabindex="0" role="button" aria-label="Choose an image"><strong>Choose or drop an image</strong><small>JPG, PNG or WebP • image stays on your device after model download</small><input id="imageFile" type="file" accept="image/*" hidden></div>
+<img id="imagePreview" class="preview" alt="Preview of selected image">
+<div class="actions"><button id="loadModel">Load image model</button><button class="secondary" id="generateAlt" disabled>Generate alt text</button></div>
+<div class="meter" id="modelMeter"><span id="meterFill"></span></div><div class="status" id="modelStatus" aria-live="polite">Model not loaded. Uses local captioning (BLIP Base) with beam search. First use requires downloading model files.</div>
+<label for="altText">Generated alt text (editable)</label><textarea id="altText" placeholder="Your image description will appear here..."></textarea>
+<div class="actions"><button class="secondary" id="copyAlt">Copy alt text</button><button class="ghost" id="clearImage">Clear image</button></div>
+<p class="sub">Runs locally in your browser using <b>Xenova/blip-image-captioning-base</b> (with automatic fallback to <b>Xenova/vit-gpt2-image-captioning</b>) and beam search decoding. It does not send your image to an AI API. Review the result, especially for diagrams, charts, text and important context.</p>
+</section>
+<section class="card wide">
+<div class="cardhead"><span class="num">05</span><div><h3>Clear writing</h3><p class="sub">Make longer text easier to scan and understand.</p></div></div>
+<label for="originalText">Your text</label><textarea id="originalText" placeholder="Paste text here. If it has more than three non-empty lines, a simpler draft will be created automatically..."></textarea>
+<div class="actions"><button id="simplifyBtn">Simplify text</button><button class="ghost" id="clearWriting">Clear</button></div>
+<div class="status" id="simplifyStatus" aria-live="polite">Automatic simplification starts when the text contains more than three non-empty lines.</div>
+<label for="simpleText">Simplified draft (check before using)</label><textarea id="simpleText" placeholder="Simplified text will appear here..."></textarea>
+<div class="actions"><button class="secondary" id="copySimple">Copy simplified text</button></div>
+</section>
+</div></main>
+<footer>AccessAble is a prototype. Automated captions and generated descriptions can make mistakes; always review important information.</footer>
+<script type="module">
+const $=id=>document.getElementById(id);
+let selectedFile=null, captioner=null, loadingModel=false;
+const setStatus=(id,msg,kind='')=>{$(id).textContent=msg;$(id).className='status '+kind};
+
+// 01. Read aloud — load all available browser/system voices
+let voices=[];
+function populateVoices(){
+  if(!('speechSynthesis' in window)){
+    $('voiceSelect').innerHTML='<option value="">Speech not supported</option>';
+    return;
+  }
+  const list=speechSynthesis.getVoices();
+  if(!list.length)return;
+  voices=list;
+  const select=$('voiceSelect');
+  const previousValue=select.value;
+  select.innerHTML='';
+  voices.forEach((v,idx)=>{
+    const opt=document.createElement('option');
+    opt.value=String(idx);
+    opt.textContent=`${v.name} (${v.lang})${v.default?' — Default':''}`;
+    select.appendChild(opt);
+  });
+  if(previousValue!==''&&voices[Number(previousValue)]){
+    select.value=previousValue;
+  }else{
+    const defIdx=voices.findIndex(v=>v.default);
+    if(defIdx>=0)select.value=String(defIdx);
+  }
+}
+if('speechSynthesis' in window){
+  populateVoices();
+  speechSynthesis.onvoiceschanged=populateVoices;
+}
+$('rateInput').oninput=()=>{$('rateVal').textContent=`${Number($('rateInput').value).toFixed(1)}x`};
+
+$('speakBtn').onclick=()=>{
+  const t=$('readText').value.trim();
+  if(!t)return setStatus('speechStatus','Add some text first.','warn');
+  if(!('speechSynthesis' in window))return setStatus('speechStatus','Speech is not supported in this browser.','bad');
+  if(!voices.length)populateVoices();
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(t);
+  const chosenVoice=voices[Number($('voiceSelect').value)];
+  if(chosenVoice){u.voice=chosenVoice;u.lang=chosenVoice.lang}
+  u.rate=Number($('rateInput').value)||1;
+  u.onend=()=>setStatus('speechStatus','Finished reading.','good');
+  u.onerror=e=>setStatus('speechStatus','Speech error: '+e.error,'bad');
+  speechSynthesis.speak(u);
+  setStatus('speechStatus',`Reading aloud${chosenVoice?` with ${chosenVoice.name}`:''}.`,'good');
+};
+$('pauseBtn').onclick=()=>{
+  if(window.speechSynthesis?.speaking){
+    if(speechSynthesis.paused){speechSynthesis.resume();setStatus('speechStatus','Resumed.','good')}
+    else{speechSynthesis.pause();setStatus('speechStatus','Paused.')}
+  }
+};
+$('stopBtn').onclick=()=>{window.speechSynthesis?.cancel();setStatus('speechStatus','Stopped.')};
+
+// 02. Live captions — fixed duplicate interim text + language selector + clear button
+let recognition=null;
+let finalTranscript='';
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(SR){
+  recognition=new SR();
+  recognition.continuous=true;
+  recognition.interimResults=true;
+  recognition.lang=$('captionLang').value;
+  recognition.onresult=e=>{
+    let interim='';
+    for(let i=e.resultIndex;i<e.results.length;i++){
+      const chunk=e.results[i][0].transcript;
+      if(e.results[i].isFinal){
+        finalTranscript+=chunk.trim()+' ';
+      }else{
+        interim+=chunk;
+      }
+    }
+    $('captionText').value=finalTranscript+interim;
+  };
+  recognition.onerror=e=>setStatus('captionStatus','Caption error: '+e.error,'bad');
+  recognition.onend=()=>{$('captionStart').disabled=false;$('captionStop').disabled=true};
+}else{
+  setStatus('captionStatus','Live speech recognition is not supported in this browser.','warn');
+}
+$('captionLang').onchange=()=>{
+  if(recognition)recognition.lang=$('captionLang').value;
+};
+$('captionStart').onclick=()=>{
+  if(!recognition)return;
+  try{
+    recognition.lang=$('captionLang').value;
+    recognition.start();
+    $('captionStart').disabled=true;
+    $('captionStop').disabled=false;
+    setStatus('captionStatus','Listening…','good');
+  }catch(e){
+    setStatus('captionStatus','Could not start captions. Check microphone permission.','bad');
+  }
+};
+$('captionStop').onclick=()=>recognition?.stop();
+$('captionClear').onclick=()=>{
+  finalTranscript='';
+  $('captionText').value='';
+  setStatus('captionStatus','Transcript cleared.');
+};
+
+// 03. Colour contrast checker
+function hexRgb(hex){return [1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4)}
+function contrast(a,b){const l=x=>.2126*x[0]+.7152*x[1]+.0722*x[2];let x=l(hexRgb(a)),y=l(hexRgb(b));return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)}
+function updateContrast(){let f=$('fg').value,b=$('bgc').value,r=contrast(f,b),v=$('contrastPreview');v.style.color=f;v.style.background=b;$('contrastResult').innerHTML=`Contrast ratio: <b>${r.toFixed(2)}:1</b><br>Normal text: ${r>=4.5?'Passes WCAG AA':'Does not pass WCAG AA'} · Large text: ${r>=3?'Passes WCAG AA':'Does not pass WCAG AA'} · AAA normal: ${r>=7?'Pass':'Not met'}`;$('contrastResult').className='status '+(r>=4.5?'good':'warn')}
+$('fg').oninput=updateContrast;$('bgc').oninput=updateContrast;updateContrast();
+
+// 04. Image alt-text generator — BLIP Base with automatic fallback to ViT-GPT2
+const MODEL_CANDIDATES=[
+  {id:'Xenova/blip-image-captioning-base',label:'BLIP Base'},
+  {id:'Xenova/vit-gpt2-image-captioning',label:'ViT-GPT2'}
+];
+
+function chooseFile(file){if(!file)return;if(!file.type.startsWith('image/'))return setStatus('modelStatus','Please choose a valid image file.','bad');selectedFile=file;const url=URL.createObjectURL(file);$('imagePreview').src=url;$('imagePreview').style.display='block';$('generateAlt').disabled=!captioner;setStatus('modelStatus','Image ready: '+file.name,'good')}
+$('dropzone').onclick=()=>$('imageFile').click();$('dropzone').onkeydown=e=>{if(e.key==='Enter'||e.key===' ')$('imageFile').click()};$('imageFile').onchange=e=>chooseFile(e.target.files[0]);$('dropzone').ondragover=e=>e.preventDefault();$('dropzone').ondrop=e=>{e.preventDefault();chooseFile(e.dataTransfer.files[0])};
+
+$('loadModel').onclick=async()=>{
+  if(captioner||loadingModel)return;
+  loadingModel=true;
+  $('loadModel').disabled=true;
+  $('modelMeter').style.display='block';
+  setStatus('modelStatus','Preparing the local image model…','warn');
+  try{
+    const {pipeline,env}=await import('https://cdn.jsdelivr.net/npm/@xenova/transformers@2.17.2');
+    env.allowLocalModels=false;
+    env.useBrowserCache=true;
+
+    let loadedLabel='';
+    let lastErr=null;
+    for(const candidate of MODEL_CANDIDATES){
+      try{
+        setStatus('modelStatus',`Loading ${candidate.label} (${candidate.id})…`,'warn');
+        captioner=await pipeline('image-to-text',candidate.id,{
+          quantized:true,
+          progress_callback:p=>{
+            if(p.status==='progress'&&p.total){
+              const pct=Math.round(p.loaded/p.total*100);
+              $('meterFill').style.width=pct+'%';
+              setStatus('modelStatus',`Downloading ${candidate.label} (${p.file||'model file'}): ${pct}%`,'warn');
+            }else if(p.status==='done'){
+              $('meterFill').style.width='100%';
+              setStatus('modelStatus',`${candidate.label} files ready.`,'good');
+            }else if(p.status==='initiate'){
+              setStatus('modelStatus',`Starting ${candidate.label}: `+(p.file||'model file'),'warn');
+            }
+          }
+        });
+        loadedLabel=candidate.label;
+        break;
+      }catch(err){
+        lastErr=err;
+        captioner=null;
+        setStatus('modelStatus',`${candidate.label} failed, trying fallback model…`,'warn');
+      }
+    }
+    if(!captioner)throw lastErr||new Error('No captioning model could be loaded.');
+
+    $('meterFill').style.width='100%';
+    $('generateAlt').disabled=!selectedFile;
+    setStatus('modelStatus',`${loadedLabel} loaded. Upload an image and generate its description.`,'good');
+  }catch(err){
+    captioner=null;
+    setStatus('modelStatus','Model could not load. Check internet access, then try again. Details: '+(err?.message||String(err)).slice(0,180),'bad');
+    $('loadModel').disabled=false;
+  }finally{
+    loadingModel=false;
+  }
+};
+
+$('generateAlt').onclick=async()=>{
+  if(!selectedFile||!captioner)return;
+  const btn=$('generateAlt');
+  btn.disabled=true;
+  setStatus('modelStatus','Analysing image on this device…','warn');
+  const url=URL.createObjectURL(selectedFile);
+  try{
+    const result=await captioner(url,{max_new_tokens:64,num_beams:3});
+    const caption=result?.[0]?.generated_text?.trim();
+    if(!caption)throw new Error('The model returned no description.');
+    $('altText').value=caption.charAt(0).toUpperCase()+caption.slice(1).replace(/[.!?]?$/,'.');
+    setStatus('modelStatus','Description generated. Please review it for accuracy.','good');
+  }catch(err){
+    setStatus('modelStatus','Could not analyse this image: '+(err?.message||String(err)).slice(0,160),'bad');
+  }finally{
+    URL.revokeObjectURL(url);
+    btn.disabled=false;
+  }
+};
+
+$('copyAlt').onclick=async()=>{if(!$('altText').value.trim())return;try{await navigator.clipboard.writeText($('altText').value);setStatus('modelStatus','Alt text copied.','good')}catch{setStatus('modelStatus','Copy is unavailable; select the text and copy it manually.','warn')}};
+$('clearImage').onclick=()=>{selectedFile=null;$('imageFile').value='';$('imagePreview').removeAttribute('src');$('imagePreview').style.display='none';$('altText').value='';$('generateAlt').disabled=true;setStatus('modelStatus',captioner?'Model ready. Choose another image.':'Model not loaded.','')};
+
+// 05. Clear writing
+function simplifyText(input){const replacements=[
+[/\butili[sz]e\b/gi,'use'],[/\bcommence\b/gi,'start'],[/\bterminate\b/gi,'end'],[/\bapproximately\b/gi,'about'],[/\bdemonstrate\b/gi,'show'],[/\bassist\b/gi,'help'],[/\badditional\b/gi,'extra'],[/\bprior to\b/gi,'before'],[/\bin the event that\b/gi,'if'],[/\bdue to the fact that\b/gi,'because'],[/\bsubsequently\b/gi,'later'],[/\bfrequently\b/gi,'often'],[/\btherefore\b/gi,'so'],[/\bhowever\b/gi,'but'],[/\bobtain\b/gi,'get'],[/\brequire\b/gi,'need'],[/\bendeavour\b/gi,'try'],[/\bfacilitate\b/gi,'help'],[/\bregarding\b/gi,'about'],[/\bprior\b/gi,'earlier'],[/\bmethodology\b/gi,'method'],[/\bindividuals\b/gi,'people'],[/\b sufficient\b/gi,' enough'],[/\bcommonly\b/gi,'usually'],[/\bcurrently\b/gi,'now']
+];let s=input;for(const [re,to] of replacements)s=s.replace(re,to);s=s.replace(/;\s*/g,'. ').replace(/\s{2,}/g,' ').replace(/([.!?])\s+(?=[A-Z])/g,'$1\n');return s.trim()}
+function runSimplify(){const t=$('originalText').value.trim();if(!t){$('simpleText').value='';return setStatus('simplifyStatus','Paste some text first.','warn')}const lines=t.split(/\n/).filter(x=>x.trim()).length;$('simpleText').value=simplifyText(t);setStatus('simplifyStatus',lines>3?'More than three lines detected. A simpler draft is ready.':'Simplified draft ready. Check that the meaning is unchanged.','good')}
+$('simplifyBtn').onclick=runSimplify;$('originalText').addEventListener('input',()=>{const n=$('originalText').value.split(/\n/).filter(x=>x.trim()).length;if(n>3)runSimplify();else setStatus('simplifyStatus','Automatic simplification starts when the text contains more than three non-empty lines.')});
+$('clearWriting').onclick=()=>{$('originalText').value='';$('simpleText').value='';setStatus('simplifyStatus','Cleared.')};
+$('copySimple').onclick=async()=>{if(!$('simpleText').value.trim())return;try{await navigator.clipboard.writeText($('simpleText').value);setStatus('simplifyStatus','Simplified text copied.','good')}catch{setStatus('simplifyStatus','Copy unavailable; select and copy the text manually.','warn')}};
+</script></body></html>
