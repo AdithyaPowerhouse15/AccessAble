@@ -155,6 +155,12 @@ kbd{background:#f1f5f9;border:1px solid #cbd5e1;border-radius:6px;padding:2px 7p
 .about-section li{margin-bottom:5px}
 .about-quote{margin-top:14px;padding:12px 16px;border-left:4px solid var(--brand);background:var(--soft);border-radius:0 10px 10px 0;font-weight:600}
 
+.about-hero-grid{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:20px;align-items:center}
+.about-photo-box{text-align:center}
+.about-photo-box img{width:100%;max-width:260px;max-height:320px;object-fit:cover;border-radius:14px;border:1px solid var(--line);box-shadow:0 6px 18px rgba(15,23,42,.1)}
+.about-photo-box small{display:block;color:var(--muted);font-size:12px;margin-top:6px}
+@media(max-width:720px){.about-hero-grid{grid-template-columns:1fr}.about-photo-box img{max-height:280px}}
+
 footer{max-width:1120px;margin:0 auto;padding:0 18px 28px;color:var(--muted);font-size:12px}
 @media(max-width:900px){.home-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:720px){.grid,.home-grid,.cb-grid{grid-template-columns:1fr}.card.wide{grid-column:auto}.intro{display:block}.twocol{grid-template-columns:1fr}}
@@ -615,13 +621,18 @@ footer{max-width:1120px;margin:0 auto;padding:0 18px 28px;color:var(--muted);fon
     </div>
 
     <div class="about-hero">
-      <h3>Building Ideas Into Reality.</h3>
-      <p>Hi! I'm Adithya, a Grade 11 student, aspiring aerospace engineer, and technology enthusiast based in India. I'm deeply interested in the intersection of aerospace engineering, robotics, artificial intelligence, and software development.</p>
-      <p>I enjoy exploring how complex systems work, understanding the engineering principles behind them, and applying that knowledge to build practical solutions. For me, technology is more than just something to study — it's an opportunity to experiment, create, solve problems, and challenge existing limitations.</p>
-      <p style="margin-bottom:0">I'm particularly fascinated by aerospace systems, intelligent machines, autonomous technologies, and the engineering that makes modern innovation possible.</p>
-    </div>
-    <div>
-      <img src="ADITHYA.jpeg">
+      <div class="about-hero-grid">
+        <div>
+          <h3>Building Ideas Into Reality.</h3>
+          <p>Hi! I'm Adithya, a Grade 11 student, aspiring aerospace engineer, and technology enthusiast based in India. I'm deeply interested in the intersection of aerospace engineering, robotics, artificial intelligence, and software development.</p>
+          <p>I enjoy exploring how complex systems work, understanding the engineering principles behind them, and applying that knowledge to build practical solutions. For me, technology is more than just something to study — it's an opportunity to experiment, create, solve problems, and challenge existing limitations.</p>
+          <p style="margin-bottom:0">I'm particularly fascinated by aerospace systems, intelligent machines, autonomous technologies, and the engineering that makes modern innovation possible.</p>
+        </div>
+        <div class="about-photo-box">
+          <img src="adithya.jpg" alt="Adithya Ganesh holding trophies and an IIFBM 2026 Best Delegate certificate">
+          <small>Adithya with trophies &amp; IIFBM 2026 Best Delegate certificate</small>
+        </div>
+      </div>
     </div>
 
     <div class="about-section">
@@ -982,7 +993,7 @@ $('generateAlt').onclick=async()=>{
     const caption=result?.[0]?.generated_text?.trim();
     if(!caption)throw new Error('The model returned no description.');
     $('altText').value=caption.charAt(0).toUpperCase()+caption.slice(1).replace(/[.!?]?$/,'.');
-    setStatus('modelStatus','Description generated. Please review it for accuracy.','good');
+    setStatus('modelStatus','Description generated. Please review for accuracy.','good');
   }catch(err){setStatus('modelStatus','Could not analyse image: '+(err?.message||String(err)).slice(0,150),'bad')}
   finally{URL.revokeObjectURL(url);btn.disabled=false}
 };
