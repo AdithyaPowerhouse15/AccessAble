@@ -3,296 +3,668 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AccessAble — Make information easier for everyone</title>
+<title>AccessAble — To make the Disabled, Able</title>
 <style>
-:root{--bg:#f4f7fb;--ink:#172033;--muted:#64748b;--brand:#3157d5;--brand2:#203fae;--card:#fff;--line:#dce4ef;--soft:#edf2ff;--good:#087443;--warn:#a45b00;--bad:#b42318}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
-header{background:linear-gradient(120deg,#172e75,#3157d5);color:white;padding:34px 22px 28px}
-.wrap{max-width:1120px;margin:auto}header .eyebrow{font-size:12px;letter-spacing:.13em;text-transform:uppercase;opacity:.8;font-weight:700}h1{font-size:clamp(28px,5vw,42px);margin:7px 0 4px;letter-spacing:-.035em}.tagline{font-size:clamp(16px,2.2vw,20px);font-weight:700;color:#fff;margin:0 0 8px;opacity:.95}header p{margin:0;max-width:650px;color:#e0e8ff}
-main{max-width:1120px;margin:24px auto;padding:0 18px 48px}.intro{display:flex;justify-content:space-between;align-items:end;gap:18px;margin:0 0 18px}.intro h2{font-size:22px;margin:0}.intro p{margin:3px 0 0;color:var(--muted)}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.card{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:20px;box-shadow:0 5px 18px #1b31500a;min-width:0}.card.wide{grid-column:1/-1}.cardhead{display:flex;gap:12px;align-items:center;margin-bottom:12px}.num{width:32px;height:32px;border-radius:10px;background:var(--soft);color:var(--brand);display:grid;place-items:center;font-weight:800}.card h3{font-size:18px;margin:0}.sub{color:var(--muted);font-size:13px;margin:2px 0 0}
-label{display:block;font-size:13px;font-weight:700;margin:12px 0 6px}textarea,input[type=text],input[type=color],select{width:100%;border:1px solid #cbd5e1;border-radius:10px;padding:11px 12px;font:inherit;background:white;color:var(--ink)}input[type=range]{width:100%;accent-color:var(--brand);margin-top:8px}textarea{min-height:115px;resize:vertical}button{border:0;border-radius:10px;background:var(--brand);color:white;padding:10px 14px;font:inherit;font-weight:700;cursor:pointer}button:hover{background:var(--brand2)}button.secondary{background:#e9eefb;color:#263f9d}button.ghost{background:#f1f5f9;color:#334155}button:disabled{opacity:.55;cursor:not-allowed}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.status{font-size:13px;color:var(--muted);margin-top:9px;min-height:20px}.status.good{color:var(--good)}.status.warn{color:var(--warn)}.status.bad{color:var(--bad)}
-.drop{border:1.5px dashed #9aabd0;background:#f8faff;border-radius:13px;padding:17px;text-align:center;cursor:pointer}.drop strong{display:block}.drop small{color:var(--muted)}.preview{display:none;max-width:100%;max-height:240px;object-fit:contain;border-radius:10px;margin:13px auto 4px}.meter{height:8px;background:#e9eef7;border-radius:20px;overflow:hidden;margin-top:10px;display:none}.meter span{height:100%;width:0;display:block;background:#4266dc;transition:width .2s}
-.pill{display:inline-block;border-radius:99px;padding:3px 9px;background:#edf2ff;color:#2948b5;font-size:11px;font-weight:800;letter-spacing:.04em}.twocol{display:grid;grid-template-columns:1fr 1fr;gap:10px}.sample{border-radius:12px;padding:14px;margin-top:10px;min-height:65px;display:flex;align-items:center}
+:root{
+  --bg:#f4f7fb;--ink:#172033;--muted:#64748b;--brand:#3157d5;--brand2:#203fae;
+  --card:#fff;--line:#dce4ef;--soft:#edf2ff;--good:#087443;--warn:#a45b00;--bad:#b42318;
+  --font:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;
+  --base-size:15px;--lh:1.55;--ls:normal;--ws:normal;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:var(--font);font-size:var(--base-size);line-height:var(--lh);
+  letter-spacing:var(--ls);word-spacing:var(--ws);
+  transition:background .2s,color .2s;
+}
+
+/* Accessibility profile states */
+body.profile-lowvision{
+  --base-size:18px;--bg:#ffffff;--ink:#000000;--line:#111827;--muted:#334155;
+  --brand:#0f2a9c;--brand2:#0a1d6b;
+}
+body.profile-lowvision button,body.profile-lowvision select,body.profile-lowvision input,body.profile-lowvision textarea{
+  border-width:2px;font-size:17px;
+}
+body.profile-focus{
+  --bg:#fbf3e4;--card:#fffaf0;--ink:#231f17;--line:#dfd1b8;--muted:#5c5346;
+  --ls:.04em;--ws:.12em;--lh:1.8;
+  --font:"Atkinson Hyperlegible","Lexend",Verdana,Arial,sans-serif;
+}
+body.profile-deaf .status.good,body.profile-deaf .status.warn,body.profile-deaf .status.bad{
+  padding:8px 12px;border-radius:10px;border-left:5px solid currentColor;background:#f8fafc;
+  animation:deafPulse .45s ease;
+}
+@keyframes deafPulse{0%{transform:scale(1);box-shadow:0 0 0 0 rgba(49,87,213,.35)}100%{transform:scale(1);box-shadow:0 0 0 10px rgba(49,87,213,0)}}
+
+/* Reading ruler */
+#readingRuler{
+  display:none;position:fixed;left:0;right:0;height:44px;pointer-events:none;z-index:999;
+  background:rgba(255,235,120,0.28);border-top:2px solid rgba(180,120,0,0.55);border-bottom:2px solid rgba(180,120,0,0.55);
+  box-shadow:0 0 0 200vmax rgba(15,23,42,0.14);
+}
+body.ruler-on #readingRuler{display:block}
+
+header{background:linear-gradient(120deg,#172e75,#3157d5);color:white;padding:30px 22px 24px}
+.wrap{max-width:1120px;margin:auto}
+header .eyebrow{font-size:12px;letter-spacing:.13em;text-transform:uppercase;opacity:.85;font-weight:700}
+h1{font-size:clamp(28px,5vw,42px);margin:6px 0 4px;letter-spacing:-.035em}
+.tagline{font-size:clamp(16px,2.2vw,20px);font-weight:700;color:#fff;margin:0 0 8px;opacity:.95}
+header p{margin:0;max-width:650px;color:#e0e8ff}
+
+/* Sticky top navigation bar */
+.topbar{
+  position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);box-shadow:0 2px 10px rgba(15,23,42,.05);
+}
+.topbar-inner{
+  max-width:1120px;margin:auto;padding:10px 18px;display:flex;flex-wrap:wrap;
+  align-items:center;justify-content:space-between;gap:10px;
+}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tab-btn{
+  background:#f1f5f9;color:#1e293b;border:1px solid transparent;border-radius:10px;
+  padding:8px 13px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;transition:.15s;
+}
+.tab-btn:hover{background:#e2e8f0}
+.tab-btn.active{background:var(--brand);color:#fff}
+
+.profiles{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.pill-btn{
+  background:var(--soft);color:#203fae;border:1px solid #c7d6fb;border-radius:99px;
+  padding:5px 11px;font:inherit;font-size:12px;font-weight:700;cursor:pointer;
+}
+.pill-btn:hover{background:#dce6ff}
+.pill-btn.active{background:#0f172a;color:#fff;border-color:#0f172a}
+
+main{max-width:1120px;margin:22px auto;padding:0 18px 48px}
+.tab-panel{display:none}
+.tab-panel.active{display:block;animation:fadeIn .2s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+.intro{display:flex;justify-content:space-between;align-items:end;gap:18px;margin:0 0 18px}
+.intro h2{font-size:22px;margin:0}
+.intro p{margin:3px 0 0;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.home-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:16px}
+.home-card{
+  background:var(--card);border:1px solid var(--line);border-radius:15px;padding:18px;
+  cursor:pointer;transition:.15s;text-align:left;width:100%;color:var(--ink);
+  box-shadow:0 4px 14px #1b315008;display:flex;flex-direction:column;gap:8px;
+}
+.home-card:hover{border-color:var(--brand);transform:translateY(-2px);background:var(--card)}
+.home-card h4{margin:0;font-size:16px}
+.home-card p{margin:0;font-size:13px;color:var(--muted);font-weight:400;line-height:1.45}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:20px;box-shadow:0 5px 18px #1b31500a;min-width:0}
+.card.wide{grid-column:1/-1}
+.cardhead{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+.num{width:32px;height:32px;border-radius:10px;background:var(--soft);color:var(--brand);display:grid;place-items:center;font-weight:800;flex-shrink:0}
+.card h3{font-size:18px;margin:0}
+.sub{color:var(--muted);font-size:13px;margin:2px 0 0}
+
+label{display:block;font-size:13px;font-weight:700;margin:12px 0 6px}
+textarea,input[type=text],input[type=color],select{width:100%;border:1px solid #cbd5e1;border-radius:10px;padding:11px 12px;font:inherit;background:white;color:var(--ink)}
+input[type=range]{width:100%;accent-color:var(--brand);margin-top:8px}
+textarea{min-height:115px;resize:vertical}
+button{border:0;border-radius:10px;background:var(--brand);color:white;padding:10px 14px;font:inherit;font-weight:700;cursor:pointer}
+button:hover{background:var(--brand2)}
+button.secondary{background:#e9eefb;color:#263f9d}
+button.secondary:hover{background:#dce5f9}
+button.ghost{background:#f1f5f9;color:#334155}
+button.ghost:hover{background:#e2e8f0}
+button:disabled{opacity:.55;cursor:not-allowed}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.status{font-size:13px;color:var(--muted);margin-top:9px;min-height:20px}
+.status.good{color:var(--good)}.status.warn{color:var(--warn)}.status.bad{color:var(--bad)}
+
+.drop{border:1.5px dashed #9aabd0;background:#f8faff;border-radius:13px;padding:17px;text-align:center;cursor:pointer}
+.drop strong{display:block}.drop small{color:var(--muted)}
+.preview{display:none;max-width:100%;max-height:240px;object-fit:contain;border-radius:10px;margin:13px auto 4px}
+.meter{height:8px;background:#e9eef7;border-radius:20px;overflow:hidden;margin-top:10px;display:none}
+.meter span{height:100%;width:0;display:block;background:#4266dc;transition:width .2s}
+.pill{display:inline-block;border-radius:99px;padding:3px 9px;background:#edf2ff;color:#2948b5;font-size:11px;font-weight:800;letter-spacing:.04em}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cb-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.sample{border-radius:12px;padding:14px;margin-top:10px;min-height:65px;display:flex;align-items:center;border:1px solid var(--line)}
+.cb-box{border-radius:10px;padding:10px;font-size:12px;font-weight:700;border:1px solid var(--line);text-align:center}
+.cb-box small{display:block;font-weight:400;opacity:.85;margin-top:2px}
+.shortcut-modal{
+  display:none;position:fixed;inset:0;background:rgba(15,23,42,.5);z-index:200;
+  align-items:center;justify-content:center;padding:16px;
+}
+.shortcut-modal.open{display:flex}
+.shortcut-card{background:#fff;color:#172033;border-radius:16px;padding:22px;max-width:440px;width:100%;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.shortcut-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #e2e8f0;font-size:14px}
+kbd{background:#f1f5f9;border:1px solid #cbd5e1;border-radius:6px;padding:2px 7px;font-family:monospace;font-size:12px}
+
+
+.sign-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-top:12px}
+.sign-tile{background:#f8faff;border:1px solid var(--line);border-radius:12px;padding:12px 10px;text-align:center}
+.sign-tile .emoji{font-size:28px;line-height:1.2;display:block;margin-bottom:4px}
+.sign-tile strong{display:block;font-size:14px;color:var(--ink)}
+.sign-tile small{display:block;font-size:11px;color:var(--muted);margin-top:2px;line-height:1.35}
+.sign-filter-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+
 footer{max-width:1120px;margin:0 auto;padding:0 18px 28px;color:var(--muted);font-size:12px}
-@media(max-width:720px){.grid{grid-template-columns:1fr}.card.wide{grid-column:auto}.intro{display:block}.twocol{grid-template-columns:1fr}}
+@media(max-width:900px){.home-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){.grid,.home-grid,.cb-grid{grid-template-columns:1fr}.card.wide{grid-column:auto}.intro{display:block}.twocol{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<header><div class="wrap"><div class="eyebrow">Accessible tools • simple by design</div><h1>AccessAble</h1><div class="tagline">To make the Disabled, Able</div><p>Make information easier to read, hear and understand. A collection of practical accessibility tools that work right in your browser.</p></div></header>
+
+<!-- Reading Ruler Overlay -->
+<div id="readingRuler" aria-hidden="true"></div>
+
+<!-- SVG Color-Blindness Filters -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="protanopia"><feColorMatrix type="matrix" values="0.567,0.433,0,0,0 0.558,0.442,0,0,0 0,0.242,0.758,0,0 0,0,0,1,0"/></filter>
+    <filter id="deuteranopia"><feColorMatrix type="matrix" values="0.625,0.375,0,0,0 0.7,0.3,0,0,0 0,0.3,0.7,0,0 0,0,0,1,0"/></filter>
+    <filter id="tritanopia"><feColorMatrix type="matrix" values="0.95,0.05,0,0,0 0,0.433,0.567,0,0 0,0.475,0.525,0,0 0,0,0,1,0"/></filter>
+  </defs>
+</svg>
+
+<header>
+  <div class="wrap">
+    <div class="eyebrow">Accessible tools • simple by design</div>
+    <h1>AccessAble</h1>
+    <div class="tagline">To make the Disabled, Able</div>
+    <p>Make information easier to read, hear and understand. A collection of practical accessibility tools organized into focused tabs right in your browser.</p>
+  </div>
+</header>
+
+<!-- Sticky Navigation Bar + Accessibility Profile Presets -->
+<nav class="topbar" aria-label="Primary tool navigation">
+  <div class="topbar-inner">
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" role="tab" aria-selected="true" data-tab="home">Home</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="reading">Reading &amp; Speech</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="captions">Captions &amp; Translate</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="vision">Vision &amp; Color</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="camera">Camera Studio</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="sign">Sign Language</button>
+    </div>
+    <div class="profiles" aria-label="Accessibility presets">
+      <button class="pill-btn" id="presetLowVision" title="Larger text and higher contrast">Low Vision</button>
+      <button class="pill-btn" id="presetFocus" title="Dyslexia-friendly spacing and warm tint">Reading Focus</button>
+      <button class="pill-btn" id="presetRuler" title="Toggle horizontal reading ruler">Ruler</button>
+      <button class="pill-btn" id="presetDeaf" title="Visual alert borders for status updates">Visual Alerts</button>
+      <button class="pill-btn" id="shortcutsBtn" title="View keyboard shortcuts">Shortcuts</button>
+    </div>
+  </div>
+</nav>
+
 <main>
-<div class="intro"><div><h2>Your accessibility toolkit</h2><p>Choose a tool and try it with your own content.</p></div><span class="pill">NO ACCOUNT REQUIRED</span></div>
-<div class="grid">
-<section class="card">
-<div class="cardhead"><span class="num">01</span><div><h3>Read aloud</h3><p class="sub">Listen to text instead of reading it.</p></div></div>
-<label for="readText">Text to read</label><textarea id="readText" placeholder="Paste or type text here..."></textarea>
-<div class="twocol">
-  <div>
-    <label for="voiceSelect">Voice</label>
-    <select id="voiceSelect"><option value="">Loading available voices...</option></select>
+  <!-- TAB 0: HOME -->
+  <section id="tab-home" class="tab-panel active" role="tabpanel">
+    <div class="intro">
+      <div>
+        <h2>Welcome to your accessibility hub</h2>
+        <p>Pick a category below to jump straight to grouped tools—no endless scrolling.</p>
+      </div>
+      <span class="pill">10 TOOLS • NO ACCOUNT</span>
+    </div>
+
+    <div class="home-grid">
+      <button class="home-card" data-jump="reading">
+        <span class="num">1</span>
+        <h4>Reading &amp; Speech</h4>
+        <p>Read Aloud (all browser voices &amp; speed) + Clear Writing simplifier with one-click export.</p>
+      </button>
+      <button class="home-card" data-jump="captions">
+        <span class="num">2</span>
+        <h4>Captions &amp; Translate</h4>
+        <p>Live microphone captions linked directly to the 25+ language Translator &amp; Read Aloud.</p>
+      </button>
+      <button class="home-card" data-jump="vision">
+        <span class="num">3</span>
+        <h4>Vision &amp; Color</h4>
+        <p>WCAG Contrast Checker, Color-Blindness Simulator, and local AI Image Alt-Text Generator.</p>
+      </button>
+      <button class="home-card" data-jump="camera">
+        <span class="num">4</span>
+        <h4>Camera Studio</h4>
+        <p>Camera Speech-to-Text and on-device Facial Expression Reader with auto-announce.</p>
+      </button>
+      <button class="home-card" data-jump="sign">
+        <span class="num">5</span>
+        <h4>Sign Language</h4>
+        <p>Interactive ASL/ISL reference guide + real-time hand gesture recognition camera with read aloud.</p>
+      </button>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <h3 style="margin:0 0 6px;font-size:17px">Quick Start &amp; Connected Pipelines</h3>
+      <p class="sub" style="margin:0">Use the <b>Presets</b> in the top bar anytime (<b>Low Vision</b>, <b>Reading Focus</b>, <b>Ruler</b>, <b>Visual Alerts</b>). Inside tools, you can pass text directly between features—for example, <b>Captions → Translate → Read Aloud</b>, or <b>Alt-Text → Read Aloud</b>—and download results as <code>.txt</code> files.</p>
+    </div>
+  </section>
+
+  <!-- TAB 1: READING & SPEECH (01 + 05) -->
+  <section id="tab-reading" class="tab-panel" role="tabpanel">
+    <div class="intro">
+      <div><h2>Reading &amp; Speech</h2><p>Listen to text aloud or simplify complex paragraphs into clear drafts.</p></div>
+      <span class="pill">TOOLS 01 &amp; 05</span>
+    </div>
+    <div class="grid">
+      <section class="card">
+        <div class="cardhead"><span class="num">01</span><div><h3>Read aloud</h3><p class="sub">Listen to text instead of reading it.</p></div></div>
+        <label for="readText">Text to read</label><textarea id="readText" placeholder="Paste or type text here..."></textarea>
+        <div class="twocol">
+          <div>
+            <label for="voiceSelect">Voice</label>
+            <select id="voiceSelect"><option value="">Loading available voices...</option></select>
+          </div>
+          <div>
+            <label for="rateInput">Speed (<span id="rateVal">1.0x</span>)</label>
+            <input id="rateInput" type="range" min="0.6" max="1.6" step="0.1" value="1">
+          </div>
+        </div>
+        <div class="actions">
+          <button id="speakBtn">Read aloud</button>
+          <button class="secondary" id="pauseBtn">Pause</button>
+          <button class="ghost" id="stopBtn">Stop</button>
+        </div>
+        <div class="status" id="speechStatus" aria-live="polite">Shortcut: Ctrl+Shift+R to read, Ctrl+Shift+S to stop.</div>
+      </section>
+
+      <section class="card">
+        <div class="cardhead"><span class="num">05</span><div><h3>Clear writing</h3><p class="sub">Make longer text easier to scan and understand.</p></div></div>
+        <label for="originalText">Your text</label><textarea id="originalText" placeholder="Paste text here. If it has more than three non-empty lines, a simpler draft will be created automatically..."></textarea>
+        <div class="actions">
+          <button id="simplifyBtn">Simplify text</button>
+          <button class="ghost" id="clearWriting">Clear</button>
+        </div>
+        <div class="status" id="simplifyStatus" aria-live="polite">Automatic simplification starts when the text contains more than three non-empty lines.</div>
+        <label for="simpleText">Simplified draft (check before using)</label><textarea id="simpleText" placeholder="Simplified text will appear here..."></textarea>
+        <div class="actions">
+          <button class="secondary" id="copySimple">Copy</button>
+          <button class="secondary" id="speakSimpleBtn">Read simplified aloud</button>
+          <button class="ghost" id="dlSimpleBtn">Download .txt</button>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <!-- TAB 2: CAPTIONS & TRANSLATE (02 + 06) -->
+  <section id="tab-captions" class="tab-panel" role="tabpanel">
+    <div class="intro">
+      <div><h2>Captions &amp; Translate</h2><p>Capture live speech, send it straight to the translator, and read it aloud.</p></div>
+      <span class="pill">TOOLS 02 &amp; 06</span>
+    </div>
+    <div class="grid">
+      <section class="card">
+        <div class="cardhead"><span class="num">02</span><div><h3>Live captions</h3><p class="sub">Turn supported microphone speech into text.</p></div></div>
+        <p class="sub">Speech recognition support depends on your browser and may require an internet connection.</p>
+        <label for="captionLang">Language</label>
+        <select id="captionLang">
+          <option value="en-US">English (US)</option>
+          <option value="en-GB">English (UK)</option>
+          <option value="en-IN">English (India)</option>
+          <option value="hi-IN">Hindi (India)</option>
+          <option value="te-IN">Telugu (India)</option>
+          <option value="ta-IN">Tamil (India)</option>
+          <option value="es-ES">Spanish</option>
+          <option value="fr-FR">French</option>
+          <option value="de-DE">German</option>
+        </select>
+        <label for="captionText">Live transcript</label><textarea id="captionText" placeholder="Your recognised speech will appear here..." aria-live="polite"></textarea>
+        <div class="actions">
+          <button id="captionStart">Start captions</button>
+          <button class="secondary" id="captionStop" disabled>Stop</button>
+          <button class="ghost" id="captionClear">Clear</button>
+        </div>
+        <div class="actions">
+          <button class="secondary" id="capToTransBtn">Send to Translator →</button>
+          <button class="ghost" id="dlCaptionBtn">Download .txt</button>
+        </div>
+        <div class="status" id="captionStatus" aria-live="polite">Shortcut: Ctrl+Shift+C to start/stop captions.</div>
+      </section>
+
+      <section class="card">
+        <div class="cardhead"><span class="num">06</span><div><h3>Translator</h3><p class="sub">Translate text from any language into another.</p></div></div>
+        <div class="twocol">
+          <div>
+            <label for="transFrom">From</label>
+            <select id="transFrom">
+              <option value="auto">Auto-detect</option>
+              <option value="en">English</option><option value="hi">Hindi</option><option value="te">Telugu</option>
+              <option value="ta">Tamil</option><option value="kn">Kannada</option><option value="ml">Malayalam</option>
+              <option value="mr">Marathi</option><option value="bn">Bengali</option><option value="gu">Gujarati</option>
+              <option value="pa">Punjabi</option><option value="ur">Urdu</option><option value="es">Spanish</option>
+              <option value="fr">French</option><option value="de">German</option><option value="pt">Portuguese</option>
+              <option value="it">Italian</option><option value="ru">Russian</option><option value="ja">Japanese</option>
+              <option value="ko">Korean</option><option value="zh-CN">Chinese (Simplified)</option><option value="ar">Arabic</option>
+              <option value="tr">Turkish</option><option value="nl">Dutch</option><option value="pl">Polish</option>
+              <option value="vi">Vietnamese</option><option value="th">Thai</option><option value="id">Indonesian</option>
+            </select>
+          </div>
+          <div>
+            <label for="transTo">To</label>
+            <select id="transTo">
+              <option value="hi">Hindi</option><option value="en">English</option><option value="te">Telugu</option>
+              <option value="ta">Tamil</option><option value="kn">Kannada</option><option value="ml">Malayalam</option>
+              <option value="mr">Marathi</option><option value="bn">Bengali</option><option value="gu">Gujarati</option>
+              <option value="pa">Punjabi</option><option value="ur">Urdu</option><option value="es">Spanish</option>
+              <option value="fr">French</option><option value="de">German</option><option value="pt">Portuguese</option>
+              <option value="it">Italian</option><option value="ru">Russian</option><option value="ja">Japanese</option>
+              <option value="ko">Korean</option><option value="zh-CN">Chinese (Simplified)</option><option value="ar">Arabic</option>
+              <option value="tr">Turkish</option><option value="nl">Dutch</option><option value="pl">Polish</option>
+              <option value="vi">Vietnamese</option><option value="th">Thai</option><option value="id">Indonesian</option>
+            </select>
+          </div>
+        </div>
+        <label for="transInput">Text to translate</label>
+        <textarea id="transInput" placeholder="Type, paste, or send from Live Captions..."></textarea>
+        <div class="actions">
+          <button id="translateBtn">Translate</button>
+          <button class="secondary" id="swapLangBtn">Swap</button>
+          <button class="ghost" id="clearTrans">Clear</button>
+        </div>
+        <div class="status" id="transStatus" aria-live="polite">Uses a public translation endpoint (requires internet).</div>
+        <label for="transOutput">Translated text (editable)</label>
+        <textarea id="transOutput" placeholder="Translation will appear here..."></textarea>
+        <div class="actions">
+          <button class="secondary" id="copyTrans">Copy</button>
+          <button class="secondary" id="speakTrans">Read aloud</button>
+          <button class="ghost" id="dlTransBtn">Download .txt</button>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <!-- TAB 3: VISION & COLOR (03 + 04) -->
+  <section id="tab-vision" class="tab-panel" role="tabpanel">
+    <div class="intro">
+      <div><h2>Vision &amp; Color</h2><p>Check readability, simulate color blindness, and describe images locally.</p></div>
+      <span class="pill">TOOLS 03 &amp; 04</span>
+    </div>
+    <div class="grid">
+      <section class="card">
+        <div class="cardhead"><span class="num">03</span><div><h3>Colour contrast &amp; vision simulator</h3><p class="sub">Check WCAG ratios and preview color-blindness filters.</p></div></div>
+        <div class="twocol">
+          <div><label for="fg">Text colour</label><input id="fg" type="color" value="#172033"></div>
+          <div><label for="bgc">Background colour</label><input id="bgc" type="color" value="#ffffff"></div>
+        </div>
+        <div class="sample" id="contrastPreview">The quick brown fox jumps over the lazy dog.</div>
+        <div class="cb-grid">
+          <div class="cb-box" id="cbProt" style="filter:url(#protanopia)">Sample Text<small>Protanopia</small></div>
+          <div class="cb-box" id="cbDeut" style="filter:url(#deuteranopia)">Sample Text<small>Deuteranopia</small></div>
+          <div class="cb-box" id="cbTrit" style="filter:url(#tritanopia)">Sample Text<small>Tritanopia</small></div>
+        </div>
+        <div id="contrastResult" class="status" aria-live="polite"></div>
+      </section>
+
+      <section class="card">
+        <div class="cardhead"><span class="num">04</span><div><h3>Image alt-text generator</h3><p class="sub">Create a first-draft description from an uploaded image.</p></div></div>
+        <div class="drop" id="dropzone" tabindex="0" role="button" aria-label="Choose an image"><strong>Choose or drop an image</strong><small>JPG, PNG or WebP • image stays on your device after model download</small><input id="imageFile" type="file" accept="image/*" hidden></div>
+        <img id="imagePreview" class="preview" alt="Preview of selected image">
+        <div class="actions"><button id="loadModel">Load image model</button><button class="secondary" id="generateAlt" disabled>Generate alt text</button></div>
+        <div class="meter" id="modelMeter"><span id="meterFill"></span></div>
+        <div class="status" id="modelStatus" aria-live="polite">Model not loaded. Uses local BLIP Base captioning with fallback.</div>
+        <label for="altText">Generated alt text (editable)</label><textarea id="altText" placeholder="Your image description will appear here..."></textarea>
+        <div class="actions">
+          <button class="secondary" id="copyAlt">Copy</button>
+          <button class="secondary" id="speakAltBtn">Read aloud</button>
+          <button class="ghost" id="clearImage">Clear</button>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <!-- TAB 4: CAMERA STUDIO (07 + 08) -->
+  <section id="tab-camera" class="tab-panel" role="tabpanel">
+    <div class="intro">
+      <div><h2>Camera Studio</h2><p>Combine your camera with live speech capture and facial expression reading.</p></div>
+      <span class="pill">TOOLS 07 &amp; 08</span>
+    </div>
+    <div class="grid">
+      <section class="card">
+        <div class="cardhead"><span class="num">07</span><div><h3>Camera speech-to-text</h3><p class="sub">Live camera preview with microphone captions &amp; export.</p></div></div>
+        <div class="twocol">
+          <div>
+            <label for="camLang">Speech language</label>
+            <select id="camLang">
+              <option value="en-US">English (US)</option><option value="en-GB">English (UK)</option><option value="en-IN">English (India)</option>
+              <option value="hi-IN">Hindi (India)</option><option value="te-IN">Telugu (India)</option><option value="ta-IN">Tamil (India)</option>
+              <option value="es-ES">Spanish</option><option value="fr-FR">French</option><option value="de-DE">German</option>
+            </select>
+          </div>
+          <div>
+            <label for="camFacing">Camera</label>
+            <select id="camFacing"><option value="user">Front (user)</option><option value="environment">Rear (environment)</option></select>
+          </div>
+        </div>
+        <div style="margin-top:12px;background:#0f172a;border-radius:13px;overflow:hidden;min-height:190px;display:flex;align-items:center;justify-content:center;position:relative">
+          <video id="camVideo" autoplay playsinline muted style="width:100%;max-height:280px;object-fit:cover;display:none"></video>
+          <span id="camPlaceholder" style="color:#cbd5e1;font-size:13px;padding:18px;text-align:center">Camera is off. Click <b>Start camera &amp; captions</b>.</span>
+        </div>
+        <div class="actions">
+          <button id="camStartBtn">Start camera &amp; captions</button>
+          <button class="secondary" id="camStopBtn" disabled>Stop</button>
+          <button class="ghost" id="camSpeakBtn">Read aloud</button>
+          <button class="ghost" id="camClearBtn">Clear</button>
+        </div>
+        <div class="status" id="camStatus" aria-live="polite">Camera and microphone stay in your browser session.</div>
+        <label for="camTranscript">Captured speech text</label>
+        <textarea id="camTranscript" placeholder="Speak while the camera is active..."></textarea>
+        <div class="actions">
+          <button class="secondary" id="camCopyBtn">Copy</button>
+          <button class="secondary" id="camSendToReadBtn">Send to Read Aloud →</button>
+          <button class="ghost" id="dlCamBtn">Download .txt</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="cardhead"><span class="num">08</span><div><h3>Expression reader &amp; read aloud</h3><p class="sub">Detect facial expressions locally and announce them.</p></div></div>
+        <div class="twocol">
+          <div>
+            <label for="exprFacing">Camera</label>
+            <select id="exprFacing"><option value="user">Front (user)</option><option value="environment">Rear (environment)</option></select>
+          </div>
+          <div style="display:flex;align-items:flex-end;padding-bottom:6px">
+            <label style="display:flex;align-items:center;gap:8px;margin:0;cursor:pointer;font-weight:600">
+              <input id="exprAutoSpeak" type="checkbox" style="width:auto;margin:0">
+              Auto-announce changes
+            </label>
+          </div>
+        </div>
+        <div style="margin-top:12px;background:#0f172a;border-radius:13px;overflow:hidden;min-height:190px;display:flex;align-items:center;justify-content:center;position:relative">
+          <video id="exprVideo" autoplay playsinline muted style="width:100%;max-height:280px;object-fit:contain;display:none"></video>
+          <canvas id="exprCanvas" style="position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;display:none"></canvas>
+          <span id="exprPlaceholder" style="color:#cbd5e1;font-size:13px;padding:18px;text-align:center">Camera is off. Click <b>Load &amp; start camera</b>.</span>
+        </div>
+        <div class="actions">
+          <button id="exprStartBtn">Load &amp; start camera</button>
+          <button class="secondary" id="exprStopBtn" disabled>Stop</button>
+          <button class="ghost" id="exprSpeakBtn" disabled>Read expression</button>
+        </div>
+        <div class="status" id="exprStatus" aria-live="polite">Expression model not loaded (~520 KB on first use).</div>
+        <div id="exprResult" style="margin-top:10px;padding:12px 14px;border-radius:12px;background:#f8faff;border:1px solid var(--line);font-size:14px">Detected expression: <b>—</b></div>
+      </section>
+    </div>
+  </section>
+
+  <!-- TAB 5: SIGN LANGUAGE (09 + 10) -->
+  <section id="tab-sign" class="tab-panel" role="tabpanel">
+    <div class="intro">
+      <div><h2>Sign Language</h2><p>Learn essential hand signs and recognise common gestures live using your camera.</p></div>
+      <span class="pill">TOOLS 09 &amp; 10</span>
+    </div>
+    <div class="grid">
+      <!-- 09. Sign Language Guide -->
+      <section class="card">
+        <div class="cardhead"><span class="num">09</span><div><h3>Sign language guide</h3><p class="sub">Quick visual &amp; text reference for everyday ASL signs.</p></div></div>
+        <div class="sign-filter-row">
+          <button class="pill-btn active" data-sfilter="all">All</button>
+          <button class="pill-btn" data-sfilter="phrase">Everyday phrases</button>
+          <button class="pill-btn" data-sfilter="letter">Alphabet basics</button>
+          <button class="pill-btn" data-sfilter="gesture">Camera-detectable</button>
+        </div>
+        <div class="sign-grid" id="signGuideGrid"></div>
+        <p class="sub" style="margin-top:12px">Note: Sign languages vary by region (e.g. ASL vs. ISL). This guide highlights common starter signs and handshapes supported by the camera tool.</p>
+      </section>
+
+      <!-- 10. Sign Language Recognising Camera -->
+      <section class="card">
+        <div class="cardhead"><span class="num">10</span><div><h3>Sign recognising camera</h3><p class="sub">Detect hand landmarks locally with MediaPipe Hands &amp; read signs aloud.</p></div></div>
+        <p class="sub">Hold one hand clearly in front of the camera in good lighting. Recognises starter gestures (<b>Hello / Open Palm</b>, <b>Thumbs Up / Yes</b>, <b>Thumbs Down / No</b>, <b>Peace / V</b>, <b>Point / One</b>, <b>I Love You</b>, <b>Fist / A</b>, <b>L</b>, and <b>OK</b>).</p>
+        <div class="twocol">
+          <div>
+            <label for="signFacing">Camera</label>
+            <select id="signFacing"><option value="user">Front (user)</option><option value="environment">Rear (environment)</option></select>
+          </div>
+          <div style="display:flex;align-items:flex-end;padding-bottom:6px">
+            <label style="display:flex;align-items:center;gap:8px;margin:0;cursor:pointer;font-weight:600">
+              <input id="signAutoSpeak" type="checkbox" style="width:auto;margin:0">
+              Auto-speak new signs
+            </label>
+          </div>
+        </div>
+        <div style="margin-top:12px;background:#0f172a;border-radius:13px;overflow:hidden;min-height:220px;display:flex;align-items:center;justify-content:center;position:relative">
+          <video id="signVideo" autoplay playsinline muted style="width:100%;max-height:300px;object-fit:contain;display:none"></video>
+          <canvas id="signCanvas" style="position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;display:none"></canvas>
+          <span id="signPlaceholder" style="color:#cbd5e1;font-size:13px;padding:18px;text-align:center">Camera is off. Click <b>Load &amp; start camera</b> to begin.</span>
+        </div>
+        <div class="actions">
+          <button id="signStartBtn">Load &amp; start camera</button>
+          <button class="secondary" id="signStopBtn" disabled>Stop</button>
+          <button class="ghost" id="signSpeakBtn" disabled>Read sign aloud</button>
+        </div>
+        <div class="status" id="signStatus" aria-live="polite">Hand-tracking model not loaded. Runs locally in your browser via MediaPipe Hands.</div>
+        <div id="signResult" style="margin-top:10px;padding:12px 14px;border-radius:12px;background:#f8faff;border:1px solid var(--line);font-size:14px">Detected sign: <b>—</b></div>
+        <label for="signLog">Recognised sign log (editable)</label>
+        <textarea id="signLog" style="min-height:75px" placeholder="Detected signs will collect here so you can read the full sequence aloud..."></textarea>
+        <div class="actions">
+          <button class="secondary" id="signSpeakLogBtn">Read log aloud</button>
+          <button class="ghost" id="signClearLogBtn">Clear log</button>
+          <button class="ghost" id="dlSignLogBtn">Download .txt</button>
+        </div>
+      </section>
+    </div>
+  </section>
+
+</main>
+
+<!-- Shortcuts Modal -->
+<div class="shortcut-modal" id="shortcutModal" role="dialog" aria-modal="true" aria-labelledby="scTitle">
+  <div class="shortcut-card">
+    <h3 id="scTitle" style="margin:0 0 10px">Keyboard Shortcuts</h3>
+    <div class="shortcut-row"><span>Read text aloud (Tool 01)</span><kbd>Ctrl + Shift + R</kbd></div>
+    <div class="shortcut-row"><span>Stop speech playback</span><kbd>Ctrl + Shift + S</kbd></div>
+    <div class="shortcut-row"><span>Start / stop Live Captions</span><kbd>Ctrl + Shift + C</kbd></div>
+    <div class="shortcut-row"><span>Toggle Reading Ruler</span><kbd>Ctrl + Shift + L</kbd></div>
+    <div class="shortcut-row"><span>Close this dialog</span><kbd>Esc</kbd></div>
+    <div class="actions" style="justify-content:flex-end;margin-top:14px">
+      <button id="closeShortcuts">Close</button>
+    </div>
   </div>
-  <div>
-    <label for="rateInput">Speed (<span id="rateVal">1.0x</span>)</label>
-    <input id="rateInput" type="range" min="0.6" max="1.6" step="0.1" value="1">
-  </div>
 </div>
-<div class="actions"><button id="speakBtn">Read aloud</button><button class="secondary" id="pauseBtn">Pause</button><button class="ghost" id="stopBtn">Stop</button></div><div class="status" id="speechStatus" aria-live="polite"></div>
-</section>
-<section class="card">
-<div class="cardhead"><span class="num">02</span><div><h3>Live captions</h3><p class="sub">Turn supported microphone speech into text.</p></div></div>
-<p class="sub">Speech recognition support depends on your browser and may require an internet connection.</p>
-<label for="captionLang">Language</label>
-<select id="captionLang">
-  <option value="en-US">English (US)</option>
-  <option value="en-GB">English (UK)</option>
-  <option value="en-IN">English (India)</option>
-  <option value="hi-IN">Hindi (India)</option>
-  <option value="te-IN">Telugu (India)</option>
-  <option value="ta-IN">Tamil (India)</option>
-  <option value="es-ES">Spanish</option>
-  <option value="fr-FR">French</option>
-  <option value="de-DE">German</option>
-</select>
-<label for="captionText">Live transcript</label><textarea id="captionText" placeholder="Your recognised speech will appear here..." aria-live="polite"></textarea>
-<div class="actions"><button id="captionStart">Start captions</button><button class="secondary" id="captionStop" disabled>Stop captions</button><button class="ghost" id="captionClear">Clear captions</button></div><div class="status" id="captionStatus" aria-live="polite"></div>
-</section>
-<section class="card">
-<div class="cardhead"><span class="num">03</span><div><h3>Colour contrast checker</h3><p class="sub">Check whether text is readable against a background.</p></div></div>
-<div class="twocol"><div><label for="fg">Text colour</label><input id="fg" type="color" value="#172033"></div><div><label for="bgc">Background colour</label><input id="bgc" type="color" value="#ffffff"></div></div>
-<div class="sample" id="contrastPreview">The quick brown fox jumps over the lazy dog.</div>
-<div id="contrastResult" class="status" aria-live="polite"></div>
-</section>
-<section class="card">
-<div class="cardhead"><span class="num">04</span><div><h3>Image alt-text generator</h3><p class="sub">Create a first-draft description from an uploaded image.</p></div></div>
-<div class="drop" id="dropzone" tabindex="0" role="button" aria-label="Choose an image"><strong>Choose or drop an image</strong><small>JPG, PNG or WebP • image stays on your device after model download</small><input id="imageFile" type="file" accept="image/*" hidden></div>
-<img id="imagePreview" class="preview" alt="Preview of selected image">
-<div class="actions"><button id="loadModel">Load image model</button><button class="secondary" id="generateAlt" disabled>Generate alt text</button></div>
-<div class="meter" id="modelMeter"><span id="meterFill"></span></div><div class="status" id="modelStatus" aria-live="polite">Model not loaded. Uses local captioning (BLIP Base) with beam search. First use requires downloading model files.</div>
-<label for="altText">Generated alt text (editable)</label><textarea id="altText" placeholder="Your image description will appear here..."></textarea>
-<div class="actions"><button class="secondary" id="copyAlt">Copy alt text</button><button class="ghost" id="clearImage">Clear image</button></div>
-<p class="sub">Runs locally in your browser using <b>Xenova/blip-image-captioning-base</b> (with automatic fallback to <b>Xenova/vit-gpt2-image-captioning</b>) and beam search decoding. It does not send your image to an AI API. Review the result, especially for diagrams, charts, text and important context.</p>
-</section>
-<section class="card wide">
-<div class="cardhead"><span class="num">05</span><div><h3>Clear writing</h3><p class="sub">Make longer text easier to scan and understand.</p></div></div>
-<label for="originalText">Your text</label><textarea id="originalText" placeholder="Paste text here. If it has more than three non-empty lines, a simpler draft will be created automatically..."></textarea>
-<div class="actions"><button id="simplifyBtn">Simplify text</button><button class="ghost" id="clearWriting">Clear</button></div>
-<div class="status" id="simplifyStatus" aria-live="polite">Automatic simplification starts when the text contains more than three non-empty lines.</div>
-<label for="simpleText">Simplified draft (check before using)</label><textarea id="simpleText" placeholder="Simplified text will appear here..."></textarea>
-<div class="actions"><button class="secondary" id="copySimple">Copy simplified text</button></div>
-</section>
-<section class="card wide">
-<div class="cardhead"><span class="num">06</span><div><h3>Translator</h3><p class="sub">Translate text from any language into another language right in your browser.</p></div></div>
-<div class="twocol">
-  <div>
-    <label for="transFrom">From language</label>
-    <select id="transFrom">
-      <option value="auto">Auto-detect</option>
-      <option value="en">English</option>
-      <option value="hi">Hindi</option>
-      <option value="te">Telugu</option>
-      <option value="ta">Tamil</option>
-      <option value="kn">Kannada</option>
-      <option value="ml">Malayalam</option>
-      <option value="mr">Marathi</option>
-      <option value="bn">Bengali</option>
-      <option value="gu">Gujarati</option>
-      <option value="pa">Punjabi</option>
-      <option value="ur">Urdu</option>
-      <option value="es">Spanish</option>
-      <option value="fr">French</option>
-      <option value="de">German</option>
-      <option value="pt">Portuguese</option>
-      <option value="it">Italian</option>
-      <option value="ru">Russian</option>
-      <option value="ja">Japanese</option>
-      <option value="ko">Korean</option>
-      <option value="zh-CN">Chinese (Simplified)</option>
-      <option value="ar">Arabic</option>
-      <option value="tr">Turkish</option>
-      <option value="nl">Dutch</option>
-      <option value="pl">Polish</option>
-      <option value="vi">Vietnamese</option>
-      <option value="th">Thai</option>
-      <option value="id">Indonesian</option>
-    </select>
-  </div>
-  <div>
-    <label for="transTo">To language</label>
-    <select id="transTo">
-      <option value="hi">Hindi</option>
-      <option value="en">English</option>
-      <option value="te">Telugu</option>
-      <option value="ta">Tamil</option>
-      <option value="kn">Kannada</option>
-      <option value="ml">Malayalam</option>
-      <option value="mr">Marathi</option>
-      <option value="bn">Bengali</option>
-      <option value="gu">Gujarati</option>
-      <option value="pa">Punjabi</option>
-      <option value="ur">Urdu</option>
-      <option value="es">Spanish</option>
-      <option value="fr">French</option>
-      <option value="de">German</option>
-      <option value="pt">Portuguese</option>
-      <option value="it">Italian</option>
-      <option value="ru">Russian</option>
-      <option value="ja">Japanese</option>
-      <option value="ko">Korean</option>
-      <option value="zh-CN">Chinese (Simplified)</option>
-      <option value="ar">Arabic</option>
-      <option value="tr">Turkish</option>
-      <option value="nl">Dutch</option>
-      <option value="pl">Polish</option>
-      <option value="vi">Vietnamese</option>
-      <option value="th">Thai</option>
-      <option value="id">Indonesian</option>
-    </select>
-  </div>
-</div>
-<label for="transInput">Text to translate</label>
-<textarea id="transInput" placeholder="Type or paste text in any language..."></textarea>
-<div class="actions">
-  <button id="translateBtn">Translate</button>
-  <button class="secondary" id="swapLangBtn">Swap languages</button>
-  <button class="ghost" id="clearTrans">Clear</button>
-</div>
-<div class="status" id="transStatus" aria-live="polite">Uses a public translation endpoint (requires an internet connection). Review important translations.</div>
-<label for="transOutput">Translated text (editable)</label>
-<textarea id="transOutput" placeholder="Translation will appear here..."></textarea>
-<div class="actions">
-  <button class="secondary" id="copyTrans">Copy translation</button>
-  <button class="ghost" id="speakTrans">Read translation aloud</button>
-</div>
-</section>
-<section class="card wide">
-<div class="cardhead"><span class="num">07</span><div><h3>Camera speech-to-text &amp; read aloud</h3><p class="sub">Turn on your camera while speaking to capture live captions on screen, edit them, and read them aloud.</p></div></div>
-<p class="sub">Browsers transcribe speech through the microphone rather than directly from video frames; turning on the camera helps visual presenters, sign/speaker demos, or face-to-camera practice alongside speech recognition.</p>
-<div class="twocol">
-  <div>
-    <label for="camLang">Speech language</label>
-    <select id="camLang">
-      <option value="en-US">English (US)</option>
-      <option value="en-GB">English (UK)</option>
-      <option value="en-IN">English (India)</option>
-      <option value="hi-IN">Hindi (India)</option>
-      <option value="te-IN">Telugu (India)</option>
-      <option value="ta-IN">Tamil (India)</option>
-      <option value="es-ES">Spanish</option>
-      <option value="fr-FR">French</option>
-      <option value="de-DE">German</option>
-    </select>
-  </div>
-  <div>
-    <label for="camFacing">Camera source</label>
-    <select id="camFacing">
-      <option value="user">Front camera (user)</option>
-      <option value="environment">Rear camera (environment)</option>
-    </select>
-  </div>
-</div>
-<div style="margin-top:12px;background:#0f172a;border-radius:13px;overflow:hidden;min-height:200px;display:flex;align-items:center;justify-content:center;position:relative">
-  <video id="camVideo" autoplay playsinline muted style="width:100%;max-height:320px;object-fit:cover;display:none"></video>
-  <span id="camPlaceholder" style="color:#cbd5e1;font-size:13px;padding:18px;text-align:center">Camera is off. Click <b>Start camera &amp; captions</b> to begin.</span>
-</div>
-<div class="actions">
-  <button id="camStartBtn">Start camera &amp; captions</button>
-  <button class="secondary" id="camStopBtn" disabled>Stop camera &amp; captions</button>
-  <button class="ghost" id="camSpeakBtn">Read text aloud</button>
-  <button class="ghost" id="camClearBtn">Clear text</button>
-</div>
-<div class="status" id="camStatus" aria-live="polite">Camera and microphone access stay in your browser session.</div>
-<label for="camTranscript">Captured speech text (editable)</label>
-<textarea id="camTranscript" placeholder="Speak while the camera is active, or type text here to read aloud..."></textarea>
-<div class="actions">
-  <button class="secondary" id="camCopyBtn">Copy text</button>
-  <button class="ghost" id="camSendToReadBtn">Send to Read Aloud (01)</button>
-</div>
-</section>
-<section class="card wide">
-<div class="cardhead"><span class="num">08</span><div><h3>Camera expression reader &amp; read aloud</h3><p class="sub">Detect facial expressions from your camera locally in the browser and have them read aloud.</p></div></div>
-<p class="sub">Uses <b>face-api</b> (Tiny Face Detector + Face Expression Net) directly in your browser. No video frames are sent to any server. Wearing glasses or poor lighting may reduce accuracy.</p>
-<div class="twocol">
-  <div>
-    <label for="exprFacing">Camera source</label>
-    <select id="exprFacing">
-      <option value="user">Front camera (user)</option>
-      <option value="environment">Rear camera (environment)</option>
-    </select>
-  </div>
-  <div style="display:flex;align-items:flex-end;padding-bottom:6px">
-    <label style="display:flex;align-items:center;gap:8px;margin:0;cursor:pointer;font-weight:600">
-      <input id="exprAutoSpeak" type="checkbox" style="width:auto;margin:0">
-      Auto-announce when expression changes
-    </label>
-  </div>
-</div>
-<div style="margin-top:12px;background:#0f172a;border-radius:13px;overflow:hidden;min-height:220px;display:flex;align-items:center;justify-content:center;position:relative">
-  <video id="exprVideo" autoplay playsinline muted style="width:100%;max-height:340px;object-fit:contain;display:none"></video>
-  <canvas id="exprCanvas" style="position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;display:none"></canvas>
-  <span id="exprPlaceholder" style="color:#cbd5e1;font-size:13px;padding:18px;text-align:center">Camera is off. Click <b>Load model &amp; start camera</b> to detect expressions.</span>
-</div>
-<div class="actions">
-  <button id="exprStartBtn">Load model &amp; start camera</button>
-  <button class="secondary" id="exprStopBtn" disabled>Stop camera</button>
-  <button class="ghost" id="exprSpeakBtn" disabled>Read expression aloud</button>
-</div>
-<div class="status" id="exprStatus" aria-live="polite">Expression model not loaded. First use downloads ~520 KB of model files.</div>
-<div id="exprResult" style="margin-top:10px;padding:12px 14px;border-radius:12px;background:#f8faff;border:1px solid var(--line);font-size:14px;color:var(--ink)">Detected expression: <b>—</b></div>
-</section>
-</div></main>
+
 <footer>AccessAble is a prototype. Automated captions, translations, and generated descriptions can make mistakes; always review important information.</footer>
+
 <script type="module">
 const $=id=>document.getElementById(id);
-let selectedFile=null, captioner=null, loadingModel=false;
-const setStatus=(id,msg,kind='')=>{$(id).textContent=msg;$(id).className='status '+kind};
+const setStatus=(id,msg,kind='')=>{const el=$(id);if(!el)return;el.textContent=msg;el.className='status '+kind};
+function downloadTxt(filename,content){
+  const text=(content||'').trim();
+  if(!text)return false;
+  const blob=new Blob([text],{type:'text/plain;charset=utf-8'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');a.href=url;a.download=filename;a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),500);
+  return true;
+}
 
-// 01. Read aloud — load all available browser/system voices
+// Navigation tabs
+function switchTab(name){
+  document.querySelectorAll('.tab-btn').forEach(b=>{
+    const active=b.dataset.tab===name;
+    b.classList.toggle('active',active);
+    b.setAttribute('aria-selected',String(active));
+  });
+  document.querySelectorAll('.tab-panel').forEach(p=>{
+    p.classList.toggle('active',p.id==='tab-'+name);
+  });
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelectorAll('.tab-btn').forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
+document.querySelectorAll('.home-card').forEach(c=>c.onclick=()=>switchTab(c.dataset.jump));
+
+// Accessibility Presets & Reading Ruler
+$('presetLowVision').onclick=e=>{
+  document.body.classList.toggle('profile-lowvision');
+  e.currentTarget.classList.toggle('active');
+};
+$('presetFocus').onclick=e=>{
+  document.body.classList.toggle('profile-focus');
+  e.currentTarget.classList.toggle('active');
+};
+$('presetDeaf').onclick=e=>{
+  document.body.classList.toggle('profile-deaf');
+  e.currentTarget.classList.toggle('active');
+};
+$('presetRuler').onclick=e=>{
+  document.body.classList.toggle('ruler-on');
+  e.currentTarget.classList.toggle('active');
+};
+document.addEventListener('mousemove',e=>{
+  if(document.body.classList.contains('ruler-on')){
+    $('readingRuler').style.top=Math.max(0,e.clientY-22)+'px';
+  }
+});
+
+// Shortcuts modal & global hotkeys
+$('shortcutsBtn').onclick=()=>$('shortcutModal').classList.add('open');
+$('closeShortcuts').onclick=()=>$('shortcutModal').classList.remove('open');
+$('shortcutModal').onclick=e=>{if(e.target===$('shortcutModal'))$('shortcutModal').classList.remove('open')};
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape')$('shortcutModal').classList.remove('open');
+  if(e.ctrlKey&&e.shiftKey){
+    const k=e.key.toLowerCase();
+    if(k==='r'){e.preventDefault();switchTab('reading');$('speakBtn').click()}
+    else if(k==='s'){e.preventDefault();$('stopBtn').click()}
+    else if(k==='c'){
+      e.preventDefault();switchTab('captions');
+      if($('captionStop').disabled)$('captionStart').click();else $('captionStop').click();
+    }else if(k==='l'){e.preventDefault();$('presetRuler').click()}
+  }
+});
+
+// 01. Read aloud
 let voices=[];
 function populateVoices(){
-  if(!('speechSynthesis' in window)){
-    $('voiceSelect').innerHTML='<option value="">Speech not supported</option>';
-    return;
-  }
-  const list=speechSynthesis.getVoices();
-  if(!list.length)return;
-  voices=list;
-  const select=$('voiceSelect');
-  const previousValue=select.value;
-  select.innerHTML='';
+  if(!('speechSynthesis' in window)){$('voiceSelect').innerHTML='<option value="">Speech not supported</option>';return}
+  const list=speechSynthesis.getVoices();if(!list.length)return;
+  voices=list;const select=$('voiceSelect'),prev=select.value;select.innerHTML='';
   voices.forEach((v,idx)=>{
-    const opt=document.createElement('option');
-    opt.value=String(idx);
-    opt.textContent=`${v.name} (${v.lang})${v.default?' — Default':''}`;
-    select.appendChild(opt);
+    const opt=document.createElement('option');opt.value=String(idx);
+    opt.textContent=`${v.name} (${v.lang})${v.default?' — Default':''}`;select.appendChild(opt);
   });
-  if(previousValue!==''&&voices[Number(previousValue)]){
-    select.value=previousValue;
-  }else{
-    const defIdx=voices.findIndex(v=>v.default);
-    if(defIdx>=0)select.value=String(defIdx);
-  }
+  if(prev!==''&&voices[Number(prev)])select.value=prev;
+  else{const defIdx=voices.findIndex(v=>v.default);if(defIdx>=0)select.value=String(defIdx)}
 }
-if('speechSynthesis' in window){
-  populateVoices();
-  speechSynthesis.onvoiceschanged=populateVoices;
-}
+if('speechSynthesis' in window){populateVoices();speechSynthesis.onvoiceschanged=populateVoices}
 $('rateInput').oninput=()=>{$('rateVal').textContent=`${Number($('rateInput').value).toFixed(1)}x`};
 
-$('speakBtn').onclick=()=>{
-  const t=$('readText').value.trim();
-  if(!t)return setStatus('speechStatus','Add some text first.','warn');
-  if(!('speechSynthesis' in window))return setStatus('speechStatus','Speech is not supported in this browser.','bad');
+function speakText(text,lang,statusId){
+  const t=(text||'').trim();
+  if(!t)return setStatus(statusId,'Add some text first.','warn');
+  if(!('speechSynthesis' in window))return setStatus(statusId,'Speech is not supported in this browser.','bad');
   if(!voices.length)populateVoices();
   speechSynthesis.cancel();
   const u=new SpeechSynthesisUtterance(t);
   const chosenVoice=voices[Number($('voiceSelect').value)];
-  if(chosenVoice){u.voice=chosenVoice;u.lang=chosenVoice.lang}
+  if(!lang&&chosenVoice){u.voice=chosenVoice;u.lang=chosenVoice.lang}
+  else if(lang){u.lang=lang}
   u.rate=Number($('rateInput').value)||1;
-  u.onend=()=>setStatus('speechStatus','Finished reading.','good');
-  u.onerror=e=>setStatus('speechStatus','Speech error: '+e.error,'bad');
+  u.onend=()=>setStatus(statusId,'Finished reading.','good');
+  u.onerror=e=>setStatus(statusId,'Speech error: '+e.error,'bad');
   speechSynthesis.speak(u);
-  setStatus('speechStatus',`Reading aloud${chosenVoice?` with ${chosenVoice.name}`:''}.`,'good');
-};
+  setStatus(statusId,`Reading aloud${!lang&&chosenVoice?` with ${chosenVoice.name}`:''}.`,'good');
+}
+$('speakBtn').onclick=()=>speakText($('readText').value,null,'speechStatus');
 $('pauseBtn').onclick=()=>{
   if(window.speechSynthesis?.speaking){
     if(speechSynthesis.paused){speechSynthesis.resume();setStatus('speechStatus','Resumed.','good')}
@@ -301,484 +673,482 @@ $('pauseBtn').onclick=()=>{
 };
 $('stopBtn').onclick=()=>{window.speechSynthesis?.cancel();setStatus('speechStatus','Stopped.')};
 
-// 02. Live captions — fixed duplicate interim text + language selector + clear button
-let recognition=null;
-let finalTranscript='';
+// 02. Live captions
+let recognition=null, finalTranscript='';
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 if(SR){
-  recognition=new SR();
-  recognition.continuous=true;
-  recognition.interimResults=true;
-  recognition.lang=$('captionLang').value;
+  recognition=new SR();recognition.continuous=true;recognition.interimResults=true;recognition.lang=$('captionLang').value;
   recognition.onresult=e=>{
     let interim='';
     for(let i=e.resultIndex;i<e.results.length;i++){
       const chunk=e.results[i][0].transcript;
-      if(e.results[i].isFinal){
-        finalTranscript+=chunk.trim()+' ';
-      }else{
-        interim+=chunk;
-      }
+      if(e.results[i].isFinal)finalTranscript+=chunk.trim()+' ';
+      else interim+=chunk;
     }
     $('captionText').value=finalTranscript+interim;
   };
   recognition.onerror=e=>setStatus('captionStatus','Caption error: '+e.error,'bad');
   recognition.onend=()=>{$('captionStart').disabled=false;$('captionStop').disabled=true};
-}else{
-  setStatus('captionStatus','Live speech recognition is not supported in this browser.','warn');
-}
-$('captionLang').onchange=()=>{
-  if(recognition)recognition.lang=$('captionLang').value;
-};
+}else setStatus('captionStatus','Live speech recognition is not supported in this browser.','warn');
+$('captionLang').onchange=()=>{if(recognition)recognition.lang=$('captionLang').value};
 $('captionStart').onclick=()=>{
   if(!recognition)return;
-  try{
-    recognition.lang=$('captionLang').value;
-    recognition.start();
-    $('captionStart').disabled=true;
-    $('captionStop').disabled=false;
-    setStatus('captionStatus','Listening…','good');
-  }catch(e){
-    setStatus('captionStatus','Could not start captions. Check microphone permission.','bad');
-  }
+  try{recognition.lang=$('captionLang').value;recognition.start();$('captionStart').disabled=true;$('captionStop').disabled=false;setStatus('captionStatus','Listening…','good')}
+  catch{setStatus('captionStatus','Could not start captions. Check microphone permission.','bad')}
 };
 $('captionStop').onclick=()=>recognition?.stop();
-$('captionClear').onclick=()=>{
-  finalTranscript='';
-  $('captionText').value='';
-  setStatus('captionStatus','Transcript cleared.');
+$('captionClear').onclick=()=>{finalTranscript='';$('captionText').value='';setStatus('captionStatus','Transcript cleared.')};
+$('capToTransBtn').onclick=()=>{
+  const t=$('captionText').value.trim();
+  if(!t)return setStatus('captionStatus','Capture some speech first.','warn');
+  $('transInput').value=t;
+  setStatus('transStatus','Loaded transcript from Live Captions.','good');
+  setStatus('captionStatus','Sent to Translator.','good');
+};
+$('dlCaptionBtn').onclick=()=>{
+  if(!downloadTxt('accessable-captions.txt',$('captionText').value))setStatus('captionStatus','Nothing to download yet.','warn');
 };
 
-// 03. Colour contrast checker
+// 03. Colour contrast & color-blindness simulator
 function hexRgb(hex){return [1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4)}
 function contrast(a,b){const l=x=>.2126*x[0]+.7152*x[1]+.0722*x[2];let x=l(hexRgb(a)),y=l(hexRgb(b));return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)}
-function updateContrast(){let f=$('fg').value,b=$('bgc').value,r=contrast(f,b),v=$('contrastPreview');v.style.color=f;v.style.background=b;$('contrastResult').innerHTML=`Contrast ratio: <b>${r.toFixed(2)}:1</b><br>Normal text: ${r>=4.5?'Passes WCAG AA':'Does not pass WCAG AA'} · Large text: ${r>=3?'Passes WCAG AA':'Does not pass WCAG AA'} · AAA normal: ${r>=7?'Pass':'Not met'}`;$('contrastResult').className='status '+(r>=4.5?'good':'warn')}
+function updateContrast(){
+  let f=$('fg').value,b=$('bgc').value,r=contrast(f,b);
+  [$('contrastPreview'),$('cbProt'),$('cbDeut'),$('cbTrit')].forEach(el=>{el.style.color=f;el.style.background=b});
+  $('contrastResult').innerHTML=`Contrast ratio: <b>${r.toFixed(2)}:1</b><br>Normal text: ${r>=4.5?'Passes WCAG AA':'Does not pass WCAG AA'} · Large text: ${r>=3?'Passes WCAG AA':'Does not pass WCAG AA'} · AAA normal: ${r>=7?'Pass':'Not met'}`;
+  $('contrastResult').className='status '+(r>=4.5?'good':'warn');
+}
 $('fg').oninput=updateContrast;$('bgc').oninput=updateContrast;updateContrast();
 
-// 04. Image alt-text generator — BLIP Base with automatic fallback to ViT-GPT2
+// 04. Image alt-text generator
+let selectedFile=null, captioner=null, loadingModel=false;
 const MODEL_CANDIDATES=[
   {id:'Xenova/blip-image-captioning-base',label:'BLIP Base'},
   {id:'Xenova/vit-gpt2-image-captioning',label:'ViT-GPT2'}
 ];
-
-function chooseFile(file){if(!file)return;if(!file.type.startsWith('image/'))return setStatus('modelStatus','Please choose a valid image file.','bad');selectedFile=file;const url=URL.createObjectURL(file);$('imagePreview').src=url;$('imagePreview').style.display='block';$('generateAlt').disabled=!captioner;setStatus('modelStatus','Image ready: '+file.name,'good')}
-$('dropzone').onclick=()=>$('imageFile').click();$('dropzone').onkeydown=e=>{if(e.key==='Enter'||e.key===' ')$('imageFile').click()};$('imageFile').onchange=e=>chooseFile(e.target.files[0]);$('dropzone').ondragover=e=>e.preventDefault();$('dropzone').ondrop=e=>{e.preventDefault();chooseFile(e.dataTransfer.files[0])};
+function chooseFile(file){
+  if(!file)return;if(!file.type.startsWith('image/'))return setStatus('modelStatus','Please choose a valid image file.','bad');
+  selectedFile=file;const url=URL.createObjectURL(file);
+  $('imagePreview').src=url;$('imagePreview').style.display='block';
+  $('generateAlt').disabled=!captioner;setStatus('modelStatus','Image ready: '+file.name,'good');
+}
+$('dropzone').onclick=()=>$('imageFile').click();
+$('dropzone').onkeydown=e=>{if(e.key==='Enter'||e.key===' ')$('imageFile').click()};
+$('imageFile').onchange=e=>chooseFile(e.target.files[0]);
+$('dropzone').ondragover=e=>e.preventDefault();
+$('dropzone').ondrop=e=>{e.preventDefault();chooseFile(e.dataTransfer.files[0])};
 
 $('loadModel').onclick=async()=>{
   if(captioner||loadingModel)return;
-  loadingModel=true;
-  $('loadModel').disabled=true;
-  $('modelMeter').style.display='block';
+  loadingModel=true;$('loadModel').disabled=true;$('modelMeter').style.display='block';
   setStatus('modelStatus','Preparing the local image model…','warn');
   try{
     const {pipeline,env}=await import('https://cdn.jsdelivr.net/npm/@xenova/transformers@2.17.2');
-    env.allowLocalModels=false;
-    env.useBrowserCache=true;
-
-    let loadedLabel='';
-    let lastErr=null;
-    for(const candidate of MODEL_CANDIDATES){
+    env.allowLocalModels=false;env.useBrowserCache=true;
+    let loadedLabel='', lastErr=null;
+    for(const c of MODEL_CANDIDATES){
       try{
-        setStatus('modelStatus',`Loading ${candidate.label} (${candidate.id})…`,'warn');
-        captioner=await pipeline('image-to-text',candidate.id,{
+        setStatus('modelStatus',`Loading ${c.label}…`,'warn');
+        captioner=await pipeline('image-to-text',c.id,{
           quantized:true,
           progress_callback:p=>{
             if(p.status==='progress'&&p.total){
               const pct=Math.round(p.loaded/p.total*100);
               $('meterFill').style.width=pct+'%';
-              setStatus('modelStatus',`Downloading ${candidate.label} (${p.file||'model file'}): ${pct}%`,'warn');
-            }else if(p.status==='done'){
-              $('meterFill').style.width='100%';
-              setStatus('modelStatus',`${candidate.label} files ready.`,'good');
-            }else if(p.status==='initiate'){
-              setStatus('modelStatus',`Starting ${candidate.label}: `+(p.file||'model file'),'warn');
+              setStatus('modelStatus',`Downloading ${c.label}: ${pct}%`,'warn');
             }
           }
         });
-        loadedLabel=candidate.label;
-        break;
-      }catch(err){
-        lastErr=err;
-        captioner=null;
-        setStatus('modelStatus',`${candidate.label} failed, trying fallback model…`,'warn');
-      }
+        loadedLabel=c.label;break;
+      }catch(err){lastErr=err;captioner=null}
     }
-    if(!captioner)throw lastErr||new Error('No captioning model could be loaded.');
-
-    $('meterFill').style.width='100%';
-    $('generateAlt').disabled=!selectedFile;
-    setStatus('modelStatus',`${loadedLabel} loaded. Upload an image and generate its description.`,'good');
+    if(!captioner)throw lastErr||new Error('No model could be loaded.');
+    $('meterFill').style.width='100%';$('generateAlt').disabled=!selectedFile;
+    setStatus('modelStatus',`${loadedLabel} loaded. Upload an image and generate alt text.`,'good');
   }catch(err){
-    captioner=null;
-    setStatus('modelStatus','Model could not load. Check internet access, then try again. Details: '+(err?.message||String(err)).slice(0,180),'bad');
+    captioner=null;setStatus('modelStatus','Model could not load: '+(err?.message||String(err)).slice(0,160),'bad');
     $('loadModel').disabled=false;
-  }finally{
-    loadingModel=false;
-  }
+  }finally{loadingModel=false}
 };
 
 $('generateAlt').onclick=async()=>{
   if(!selectedFile||!captioner)return;
-  const btn=$('generateAlt');
-  btn.disabled=true;
-  setStatus('modelStatus','Analysing image on this device…','warn');
+  const btn=$('generateAlt');btn.disabled=true;setStatus('modelStatus','Analysing image on this device…','warn');
   const url=URL.createObjectURL(selectedFile);
   try{
     const result=await captioner(url,{max_new_tokens:64,num_beams:3});
     const caption=result?.[0]?.generated_text?.trim();
     if(!caption)throw new Error('The model returned no description.');
     $('altText').value=caption.charAt(0).toUpperCase()+caption.slice(1).replace(/[.!?]?$/,'.');
-    setStatus('modelStatus','Description generated. Please review it for accuracy.','good');
-  }catch(err){
-    setStatus('modelStatus','Could not analyse this image: '+(err?.message||String(err)).slice(0,160),'bad');
-  }finally{
-    URL.revokeObjectURL(url);
-    btn.disabled=false;
-  }
+    setStatus('modelStatus','Description generated. Please review for accuracy.','good');
+  }catch(err){setStatus('modelStatus','Could not analyse image: '+(err?.message||String(err)).slice(0,150),'bad')}
+  finally{URL.revokeObjectURL(url);btn.disabled=false}
 };
-
-$('copyAlt').onclick=async()=>{if(!$('altText').value.trim())return;try{await navigator.clipboard.writeText($('altText').value);setStatus('modelStatus','Alt text copied.','good')}catch{setStatus('modelStatus','Copy is unavailable; select the text and copy it manually.','warn')}};
+$('copyAlt').onclick=async()=>{
+  if(!$('altText').value.trim())return;
+  try{await navigator.clipboard.writeText($('altText').value);setStatus('modelStatus','Alt text copied.','good')}
+  catch{setStatus('modelStatus','Copy unavailable; select and copy manually.','warn')}
+};
+$('speakAltBtn').onclick=()=>speakText($('altText').value,null,'modelStatus');
 $('clearImage').onclick=()=>{selectedFile=null;$('imageFile').value='';$('imagePreview').removeAttribute('src');$('imagePreview').style.display='none';$('altText').value='';$('generateAlt').disabled=true;setStatus('modelStatus',captioner?'Model ready. Choose another image.':'Model not loaded.','')};
 
 // 05. Clear writing
-function simplifyText(input){const replacements=[
-[/\butili[sz]e\b/gi,'use'],[/\bcommence\b/gi,'start'],[/\bterminate\b/gi,'end'],[/\bapproximately\b/gi,'about'],[/\bdemonstrate\b/gi,'show'],[/\bassist\b/gi,'help'],[/\badditional\b/gi,'extra'],[/\bprior to\b/gi,'before'],[/\bin the event that\b/gi,'if'],[/\bdue to the fact that\b/gi,'because'],[/\bsubsequently\b/gi,'later'],[/\bfrequently\b/gi,'often'],[/\btherefore\b/gi,'so'],[/\bhowever\b/gi,'but'],[/\bobtain\b/gi,'get'],[/\brequire\b/gi,'need'],[/\bendeavour\b/gi,'try'],[/\bfacilitate\b/gi,'help'],[/\bregarding\b/gi,'about'],[/\bprior\b/gi,'earlier'],[/\bmethodology\b/gi,'method'],[/\bindividuals\b/gi,'people'],[/\b sufficient\b/gi,' enough'],[/\bcommonly\b/gi,'usually'],[/\bcurrently\b/gi,'now']
-];let s=input;for(const [re,to] of replacements)s=s.replace(re,to);s=s.replace(/;\s*/g,'. ').replace(/\s{2,}/g,' ').replace(/([.!?])\s+(?=[A-Z])/g,'$1\n');return s.trim()}
-function runSimplify(){const t=$('originalText').value.trim();if(!t){$('simpleText').value='';return setStatus('simplifyStatus','Paste some text first.','warn')}const lines=t.split(/\n/).filter(x=>x.trim()).length;$('simpleText').value=simplifyText(t);setStatus('simplifyStatus',lines>3?'More than three lines detected. A simpler draft is ready.':'Simplified draft ready. Check that the meaning is unchanged.','good')}
-$('simplifyBtn').onclick=runSimplify;$('originalText').addEventListener('input',()=>{const n=$('originalText').value.split(/\n/).filter(x=>x.trim()).length;if(n>3)runSimplify();else setStatus('simplifyStatus','Automatic simplification starts when the text contains more than three non-empty lines.')});
+function simplifyText(input){
+  const replacements=[
+    [/\butili[sz]e\b/gi,'use'],[/\bcommence\b/gi,'start'],[/\bterminate\b/gi,'end'],[/\bapproximately\b/gi,'about'],
+    [/\bdemonstrate\b/gi,'show'],[/\bassist\b/gi,'help'],[/\badditional\b/gi,'extra'],[/\bprior to\b/gi,'before'],
+    [/\bin the event that\b/gi,'if'],[/\bdue to the fact that\b/gi,'because'],[/\bsubsequently\b/gi,'later'],
+    [/\bfrequently\b/gi,'often'],[/\btherefore\b/gi,'so'],[/\bhowever\b/gi,'but'],[/\bobtain\b/gi,'get'],
+    [/\brequire\b/gi,'need'],[/\bendeavour\b/gi,'try'],[/\bfacilitate\b/gi,'help'],[/\bregarding\b/gi,'about'],
+    [/\bprior\b/gi,'earlier'],[/\bmethodology\b/gi,'method'],[/\bindividuals\b/gi,'people'],
+    [/\bsufficient\b/gi,'enough'],[/\bcommonly\b/gi,'usually'],[/\bcurrently\b/gi,'now']
+  ];
+  let s=input;for(const [re,to] of replacements)s=s.replace(re,to);
+  return s.replace(/;\s*/g,'. ').replace(/\s{2,}/g,' ').replace(/([.!?])\s+(?=[A-Z])/g,'$1\n').trim();
+}
+function runSimplify(){
+  const t=$('originalText').value.trim();
+  if(!t){$('simpleText').value='';return setStatus('simplifyStatus','Paste some text first.','warn')}
+  const lines=t.split(/\n/).filter(x=>x.trim()).length;
+  $('simpleText').value=simplifyText(t);
+  setStatus('simplifyStatus',lines>3?'More than three lines detected. A simpler draft is ready.':'Simplified draft ready.','good');
+}
+$('simplifyBtn').onclick=runSimplify;
+$('originalText').addEventListener('input',()=>{
+  const n=$('originalText').value.split(/\n/).filter(x=>x.trim()).length;
+  if(n>3)runSimplify();else setStatus('simplifyStatus','Automatic simplification starts when the text contains more than three non-empty lines.');
+});
 $('clearWriting').onclick=()=>{$('originalText').value='';$('simpleText').value='';setStatus('simplifyStatus','Cleared.')};
-$('copySimple').onclick=async()=>{if(!$('simpleText').value.trim())return;try{await navigator.clipboard.writeText($('simpleText').value);setStatus('simplifyStatus','Simplified text copied.','good')}catch{setStatus('simplifyStatus','Copy unavailable; select and copy the text manually.','warn')}};
-
-// 06. Translator — free public endpoint (MyMemory) with auto-detect & swap
-$('swapLangBtn').onclick=()=>{
-  const fromEl=$('transFrom'), toEl=$('transTo');
-  if(fromEl.value==='auto'){
-    setStatus('transStatus','Choose a specific "From" language before swapping.','warn');
-    return;
-  }
-  const tmp=fromEl.value;
-  fromEl.value=toEl.value;
-  toEl.value=tmp;
-  const inText=$('transInput').value;
-  const outText=$('transOutput').value;
-  if(outText.trim()){
-    $('transInput').value=outText;
-    $('transOutput').value=inText;
-  }
-  setStatus('transStatus','Languages swapped.');
+$('copySimple').onclick=async()=>{
+  if(!$('simpleText').value.trim())return;
+  try{await navigator.clipboard.writeText($('simpleText').value);setStatus('simplifyStatus','Simplified text copied.','good')}
+  catch{setStatus('simplifyStatus','Copy unavailable; select and copy manually.','warn')}
+};
+$('speakSimpleBtn').onclick=()=>speakText($('simpleText').value,null,'simplifyStatus');
+$('dlSimpleBtn').onclick=()=>{
+  if(!downloadTxt('accessable-simplified.txt',$('simpleText').value))setStatus('simplifyStatus','Nothing to download yet.','warn');
 };
 
+// 06. Translator
+$('swapLangBtn').onclick=()=>{
+  const fromEl=$('transFrom'),toEl=$('transTo');
+  if(fromEl.value==='auto')return setStatus('transStatus','Choose a specific "From" language before swapping.','warn');
+  const tmp=fromEl.value;fromEl.value=toEl.value;toEl.value=tmp;
+  const inT=$('transInput').value,outT=$('transOutput').value;
+  if(outT.trim()){$('transInput').value=outT;$('transOutput').value=inT}
+  setStatus('transStatus','Languages swapped.');
+};
 $('translateBtn').onclick=async()=>{
   const text=$('transInput').value.trim();
   if(!text)return setStatus('transStatus','Enter some text to translate first.','warn');
-  const from=$('transFrom').value;
-  const to=$('transTo').value;
-  if(from!=='auto'&&from===to){
-    $('transOutput').value=text;
-    return setStatus('transStatus','Source and target languages are the same.','warn');
-  }
-  const btn=$('translateBtn');
-  btn.disabled=true;
-  setStatus('transStatus','Translating…','warn');
+  const from=$('transFrom').value,to=$('transTo').value;
+  if(from!=='auto'&&from===to){$('transOutput').value=text;return setStatus('transStatus','Source and target languages are the same.','warn')}
+  const btn=$('translateBtn');btn.disabled=true;setStatus('transStatus','Translating…','warn');
   try{
     const langPair=`${from==='auto'?'Autodetect':from}|${to}`;
-    const url=`https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=${encodeURIComponent(langPair)}`;
-    const res=await fetch(url);
+    const res=await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=${encodeURIComponent(langPair)}`);
     if(!res.ok)throw new Error(`HTTP ${res.status}`);
     const data=await res.json();
     const translated=data?.responseData?.translatedText;
     if(!translated)throw new Error('No translation returned.');
     $('transOutput').value=translated;
     setStatus('transStatus','Translation ready. Please review for accuracy.','good');
-  }catch(err){
-    setStatus('transStatus','Could not translate right now. Check internet access and try again. Details: '+(err?.message||String(err)).slice(0,120),'bad');
-  }finally{
-    btn.disabled=false;
-  }
+  }catch(err){setStatus('transStatus','Could not translate right now: '+(err?.message||String(err)).slice(0,120),'bad')}
+  finally{btn.disabled=false}
 };
-
 $('copyTrans').onclick=async()=>{
   if(!$('transOutput').value.trim())return;
   try{await navigator.clipboard.writeText($('transOutput').value);setStatus('transStatus','Translation copied.','good')}
-  catch{setStatus('transStatus','Copy unavailable; select and copy the text manually.','warn')}
+  catch{setStatus('transStatus','Copy unavailable; select and copy manually.','warn')}
 };
-
-$('speakTrans').onclick=()=>{
-  const t=$('transOutput').value.trim();
-  if(!t)return setStatus('transStatus','Translate some text first.','warn');
-  if(!('speechSynthesis' in window))return setStatus('transStatus','Speech is not supported in this browser.','bad');
-  speechSynthesis.cancel();
-  const u=new SpeechSynthesisUtterance(t);
-  u.lang=$('transTo').value;
-  u.rate=Number($('rateInput')?.value)||1;
-  speechSynthesis.speak(u);
-  setStatus('transStatus','Reading translation aloud.','good');
+$('speakTrans').onclick=()=>speakText($('transOutput').value,$('transTo').value,'transStatus');
+$('dlTransBtn').onclick=()=>{
+  if(!downloadTxt('accessable-translation.txt',$('transOutput').value))setStatus('transStatus','Nothing to download yet.','warn');
 };
+$('clearTrans').onclick=()=>{$('transInput').value='';$('transOutput').value='';setStatus('transStatus','Cleared.')};
 
-$('clearTrans').onclick=()=>{
-  $('transInput').value='';
-  $('transOutput').value='';
-  setStatus('transStatus','Cleared.');
-};
-
-
-// 07. Camera speech-to-text & read aloud
-let camStream=null;
-let camRecognition=null;
-let camFinalText='';
+// 07. Camera speech-to-text
+let camStream=null,camRecognition=null,camFinalText='';
 const CamSR=window.SpeechRecognition||window.webkitSpeechRecognition;
-
 function stopCameraOnly(){
-  if(camStream){
-    camStream.getTracks().forEach(tr=>tr.stop());
-    camStream=null;
-  }
-  const vid=$('camVideo');
-  if(vid){vid.srcObject=null;vid.style.display='none'}
+  if(camStream){camStream.getTracks().forEach(tr=>tr.stop());camStream=null}
+  const vid=$('camVideo');if(vid){vid.srcObject=null;vid.style.display='none'}
   if($('camPlaceholder'))$('camPlaceholder').style.display='block';
 }
-
 if(CamSR){
-  camRecognition=new CamSR();
-  camRecognition.continuous=true;
-  camRecognition.interimResults=true;
-  camRecognition.lang=$('camLang').value;
+  camRecognition=new CamSR();camRecognition.continuous=true;camRecognition.interimResults=true;camRecognition.lang=$('camLang').value;
   camRecognition.onresult=e=>{
     let interim='';
     for(let i=e.resultIndex;i<e.results.length;i++){
       const chunk=e.results[i][0].transcript;
-      if(e.results[i].isFinal){
-        camFinalText+=chunk.trim()+' ';
-      }else{
-        interim+=chunk;
-      }
+      if(e.results[i].isFinal)camFinalText+=chunk.trim()+' ';else interim+=chunk;
     }
     $('camTranscript').value=camFinalText+interim;
   };
-  camRecognition.onerror=e=>{
-    setStatus('camStatus','Speech error: '+e.error,'bad');
-  };
-  camRecognition.onend=()=>{
-    if(!$('camStopBtn').disabled){
-      try{camRecognition.start()}catch{}
-    }
-  };
-}else{
-  setStatus('camStatus','Camera works, but browser speech recognition is not supported here. You can still type and read text aloud.','warn');
+  camRecognition.onerror=e=>setStatus('camStatus','Speech error: '+e.error,'bad');
+  camRecognition.onend=()=>{if(!$('camStopBtn').disabled){try{camRecognition.start()}catch{}}};
 }
-
-$('camLang').onchange=()=>{
-  if(camRecognition)camRecognition.lang=$('camLang').value;
-};
-
+$('camLang').onchange=()=>{if(camRecognition)camRecognition.lang=$('camLang').value};
 $('camStartBtn').onclick=async()=>{
-  if(!navigator.mediaDevices?.getUserMedia){
-    return setStatus('camStatus','Camera access is not supported in this browser.','bad');
-  }
-  $('camStartBtn').disabled=true;
-  setStatus('camStatus','Requesting camera and microphone access…','warn');
+  if(!navigator.mediaDevices?.getUserMedia)return setStatus('camStatus','Camera access is not supported.','bad');
+  $('camStartBtn').disabled=true;setStatus('camStatus','Requesting camera and microphone…','warn');
   try{
     stopCameraOnly();
-    const facing=$('camFacing').value;
-    camStream=await navigator.mediaDevices.getUserMedia({
-      video:{facingMode:facing},
-      audio:Boolean(camRecognition)
-    });
-    const vid=$('camVideo');
-    vid.srcObject=camStream;
-    vid.style.display='block';
-    if($('camPlaceholder'))$('camPlaceholder').style.display='none';
-
-    if(camRecognition){
-      camFinalText=$('camTranscript').value.trim()?($('camTranscript').value.trim()+' '):'';
-      camRecognition.lang=$('camLang').value;
-      try{camRecognition.start()}catch{}
-    }
-    $('camStopBtn').disabled=false;
-    setStatus('camStatus',camRecognition?'Camera live and listening for speech…':'Camera live (speech recognition unavailable in this browser).','good');
-  }catch(err){
-    stopCameraOnly();
-    $('camStartBtn').disabled=false;
-    setStatus('camStatus','Could not start camera: '+(err?.message||String(err)).slice(0,140),'bad');
-  }
+    camStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:$('camFacing').value},audio:Boolean(camRecognition)});
+    const vid=$('camVideo');vid.srcObject=camStream;vid.style.display='block';$('camPlaceholder').style.display='none';
+    if(camRecognition){camFinalText=$('camTranscript').value.trim()?($('camTranscript').value.trim()+' '):'';camRecognition.lang=$('camLang').value;try{camRecognition.start()}catch{}}
+    $('camStopBtn').disabled=false;setStatus('camStatus',camRecognition?'Camera live and listening…':'Camera live (speech recognition unavailable).','good');
+  }catch(err){stopCameraOnly();$('camStartBtn').disabled=false;setStatus('camStatus','Could not start camera: '+(err?.message||String(err)).slice(0,120),'bad')}
 };
-
-$('camStopBtn').onclick=()=>{
-  $('camStopBtn').disabled=true;
-  try{camRecognition?.stop()}catch{}
-  stopCameraOnly();
-  $('camStartBtn').disabled=false;
-  setStatus('camStatus','Camera and speech capture stopped.');
-};
-
-$('camSpeakBtn').onclick=()=>{
-  const t=$('camTranscript').value.trim();
-  if(!t)return setStatus('camStatus','Add or capture some text first.','warn');
-  if(!('speechSynthesis' in window))return setStatus('camStatus','Read aloud is not supported in this browser.','bad');
-  speechSynthesis.cancel();
-  const u=new SpeechSynthesisUtterance(t);
-  u.lang=$('camLang').value;
-  u.rate=Number($('rateInput')?.value)||1;
-  speechSynthesis.speak(u);
-  setStatus('camStatus','Reading text aloud…','good');
-};
-
-$('camClearBtn').onclick=()=>{
-  camFinalText='';
-  $('camTranscript').value='';
-  setStatus('camStatus','Cleared captured text.');
-};
-
+$('camStopBtn').onclick=()=>{$('camStopBtn').disabled=true;try{camRecognition?.stop()}catch{}stopCameraOnly();$('camStartBtn').disabled=false;setStatus('camStatus','Camera stopped.')};
+$('camSpeakBtn').onclick=()=>speakText($('camTranscript').value,$('camLang').value,'camStatus');
+$('camClearBtn').onclick=()=>{camFinalText='';$('camTranscript').value='';setStatus('camStatus','Cleared.')};
 $('camCopyBtn').onclick=async()=>{
   if(!$('camTranscript').value.trim())return;
   try{await navigator.clipboard.writeText($('camTranscript').value);setStatus('camStatus','Text copied.','good')}
   catch{setStatus('camStatus','Copy unavailable; select and copy manually.','warn')}
 };
-
 $('camSendToReadBtn').onclick=()=>{
-  const t=$('camTranscript').value.trim();
-  if(!t)return setStatus('camStatus','Nothing to send yet.','warn');
-  $('readText').value=t;
-  setStatus('speechStatus','Loaded text from Camera tool.','good');
-  setStatus('camStatus','Sent text to Read Aloud (01).','good');
+  const t=$('camTranscript').value.trim();if(!t)return setStatus('camStatus','Nothing to send yet.','warn');
+  $('readText').value=t;switchTab('reading');setStatus('speechStatus','Loaded text from Camera tool.','good');
+};
+$('dlCamBtn').onclick=()=>{
+  if(!downloadTxt('accessable-camera-transcript.txt',$('camTranscript').value))setStatus('camStatus','Nothing to download yet.','warn');
 };
 
-
-// 08. Camera expression reader & read aloud (using @vladmandic/face-api)
+// 08. Camera expression reader
 const FACE_API_SCRIPT='https://cdn.jsdelivr.net/npm/@vladmandic/face-api/dist/face-api.js';
 const FACE_API_MODELS='https://cdn.jsdelivr.net/gh/vladmandic/face-api/model/';
-let faceApiReady=false;
-let exprStream=null;
-let exprTimer=null;
-let lastTopExpr='';
-let lastSpokenExpr='';
-let lastSpokenAt=0;
-
+let faceApiReady=false,exprStream=null,exprTimer=null,lastTopExpr='',lastSpokenExpr='',lastSpokenAt=0;
 function loadFaceApiScript(){
-  return new Promise((resolve,reject)=>{
-    if(window.faceapi)return resolve();
-    const s=document.createElement('script');
-    s.src=FACE_API_SCRIPT;
-    s.onload=()=>resolve();
-    s.onerror=()=>reject(new Error('Could not load face-api script from CDN.'));
-    document.head.appendChild(s);
+  return new Promise((res,rej)=>{
+    if(window.faceapi)return res();
+    const s=document.createElement('script');s.src=FACE_API_SCRIPT;s.onload=res;
+    s.onerror=()=>rej(new Error('Could not load face-api script.'));document.head.appendChild(s);
   });
 }
-
-function speakExpression(label,confPct){
-  if(!('speechSynthesis' in window))return setStatus('exprStatus','Speech synthesis is not supported in this browser.','bad');
-  speechSynthesis.cancel();
-  const text=confPct?`Expression looks ${label}, about ${confPct} percent confident.`:`Expression looks ${label}.`;
-  const u=new SpeechSynthesisUtterance(text);
-  u.rate=Number($('rateInput')?.value)||1;
-  speechSynthesis.speak(u);
-}
-
 function stopExprCamera(){
   if(exprTimer){clearInterval(exprTimer);exprTimer=null}
   if(exprStream){exprStream.getTracks().forEach(tr=>tr.stop());exprStream=null}
-  const vid=$('exprVideo'), cvs=$('exprCanvas');
+  const vid=$('exprVideo'),cvs=$('exprCanvas');
   if(vid){vid.srcObject=null;vid.style.display='none'}
   if(cvs){const ctx=cvs.getContext('2d');ctx&&ctx.clearRect(0,0,cvs.width,cvs.height);cvs.style.display='none'}
-  if($('exprPlaceholder'))$('exprPlaceholder').style.display='block';
-  $('exprStartBtn').disabled=false;
-  $('exprStopBtn').disabled=true;
+  $('exprPlaceholder').style.display='block';$('exprStartBtn').disabled=false;$('exprStopBtn').disabled=true;
 }
-
 $('exprStartBtn').onclick=async()=>{
-  if(!navigator.mediaDevices?.getUserMedia){
-    return setStatus('exprStatus','Camera access is not supported in this browser.','bad');
-  }
+  if(!navigator.mediaDevices?.getUserMedia)return setStatus('exprStatus','Camera access is not supported.','bad');
   $('exprStartBtn').disabled=true;
   try{
     if(!faceApiReady){
-      setStatus('exprStatus','Loading expression recognition library…','warn');
-      await loadFaceApiScript();
-      setStatus('exprStatus','Downloading face detection and expression models…','warn');
+      setStatus('exprStatus','Loading expression library…','warn');await loadFaceApiScript();
+      setStatus('exprStatus','Downloading face detection & expression models…','warn');
       await Promise.all([
         window.faceapi.nets.tinyFaceDetector.loadFromUri(FACE_API_MODELS),
         window.faceapi.nets.faceExpressionNet.loadFromUri(FACE_API_MODELS)
       ]);
       faceApiReady=true;
     }
-    stopExprCamera();
-    $('exprStartBtn').disabled=true;
-    setStatus('exprStatus','Requesting camera access…','warn');
-    const facing=$('exprFacing').value;
-    exprStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:facing},audio:false});
-    const vid=$('exprVideo'), cvs=$('exprCanvas');
-    vid.srcObject=exprStream;
-    vid.style.display='block';
-    cvs.style.display='block';
-    if($('exprPlaceholder'))$('exprPlaceholder').style.display='none';
-    await vid.play();
-
-    $('exprStopBtn').disabled=false;
-    $('exprSpeakBtn').disabled=false;
-    setStatus('exprStatus','Camera live. Detecting expressions on your device…','good');
-
+    stopExprCamera();$('exprStartBtn').disabled=true;
+    exprStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:$('exprFacing').value},audio:false});
+    const vid=$('exprVideo'),cvs=$('exprCanvas');vid.srcObject=exprStream;vid.style.display='block';cvs.style.display='block';$('exprPlaceholder').style.display='none';
+    await vid.play();$('exprStopBtn').disabled=false;$('exprSpeakBtn').disabled=false;
+    setStatus('exprStatus','Camera live. Detecting expressions locally…','good');
     const opts=new window.faceapi.TinyFaceDetectorOptions({inputSize:224,scoreThreshold:0.45});
     exprTimer=setInterval(async()=>{
       if(!exprStream||vid.readyState<2)return;
       try{
         const displaySize={width:vid.clientWidth||vid.videoWidth,height:vid.clientHeight||vid.videoHeight};
-        if(cvs.width!==displaySize.width||cvs.height!==displaySize.height){
-          cvs.width=displaySize.width;
-          cvs.height=displaySize.height;
-        }
-        const ctx=cvs.getContext('2d');
-        ctx.clearRect(0,0,cvs.width,cvs.height);
-
+        if(cvs.width!==displaySize.width||cvs.height!==displaySize.height){cvs.width=displaySize.width;cvs.height=displaySize.height}
+        const ctx=cvs.getContext('2d');ctx.clearRect(0,0,cvs.width,cvs.height);
         const det=await window.faceapi.detectSingleFace(vid,opts).withFaceExpressions();
-        if(!det){
-          $('exprResult').innerHTML='Detected expression: <b>No face detected</b>';
-          return;
-        }
-        const resized=window.faceapi.resizeResults(det,displaySize);
-        const box=resized.detection.box;
-        ctx.strokeStyle='#38bdf8';
-        ctx.lineWidth=2.5;
-        ctx.strokeRect(box.x,box.y,box.width,box.height);
-
+        if(!det){$('exprResult').innerHTML='Detected expression: <b>No face detected</b>';return}
+        const resized=window.faceapi.resizeResults(det,displaySize),box=resized.detection.box;
+        ctx.strokeStyle='#38bdf8';ctx.lineWidth=2.5;ctx.strokeRect(box.x,box.y,box.width,box.height);
         const sorted=Object.entries(det.expressions).sort((a,b)=>b[1]-a[1]);
-        const [topName,topScore]=sorted[0];
-        const pct=Math.round(topScore*100);
-        lastTopExpr=topName;
-
-        ctx.fillStyle='rgba(15,23,42,0.8)';
-        ctx.fillRect(box.x,Math.max(0,box.y-24),Math.max(120,box.width),24);
-        ctx.fillStyle='#ffffff';
-        ctx.font='600 13px system-ui,sans-serif';
-        ctx.fillText(`${topName} (${pct}%)`,box.x+6,Math.max(16,box.y-7));
-
+        const [topName,topScore]=sorted[0],pct=Math.round(topScore*100);lastTopExpr=topName;
+        ctx.fillStyle='rgba(15,23,42,0.8)';ctx.fillRect(box.x,Math.max(0,box.y-24),Math.max(120,box.width),24);
+        ctx.fillStyle='#fff';ctx.font='600 13px system-ui,sans-serif';ctx.fillText(`${topName} (${pct}%)`,box.x+6,Math.max(16,box.y-7));
         const top3=sorted.slice(0,3).map(([k,v])=>`${k}: ${Math.round(v*100)}%`).join(' · ');
         $('exprResult').innerHTML=`Detected expression: <b style="text-transform:capitalize">${topName}</b> (${pct}%)<br><span style="color:var(--muted);font-size:12px">${top3}</span>`;
-
         const now=Date.now();
         if($('exprAutoSpeak').checked&&topScore>=0.6&&topName!==lastSpokenExpr&&(now-lastSpokenAt>2500)){
-          lastSpokenExpr=topName;
-          lastSpokenAt=now;
-          speakExpression(topName,pct);
+          lastSpokenExpr=topName;lastSpokenAt=now;speakText(`Expression looks ${topName}, about ${pct} percent confident.`,null,'exprStatus');
         }
-      }catch(err){
-        // Ignore transient frame errors
-      }
+      }catch{}
     },350);
+  }catch(err){stopExprCamera();setStatus('exprStatus','Could not start expression reader: '+(err?.message||String(err)).slice(0,150),'bad')}
+};
+$('exprStopBtn').onclick=()=>{stopExprCamera();setStatus('exprStatus','Camera stopped.')};
+$('exprSpeakBtn').onclick=()=>{
+  if(!lastTopExpr)return setStatus('exprStatus','No expression detected yet.','warn');
+  speakText(`Expression looks ${lastTopExpr}.`,null,'exprStatus');
+};
+
+// 09. Sign language guide data & filter
+const SIGN_ITEMS=[
+  {emoji:'✋',name:'Hello / Open Palm',cat:'gesture',desc:'All 5 fingers extended and spread slightly.'},
+  {emoji:'👍',name:'Yes / Good',cat:'gesture',desc:'Closed fist with thumb pointing straight up.'},
+  {emoji:'👎',name:'No / Bad',cat:'gesture',desc:'Closed fist with thumb pointing down.'},
+  {emoji:'✌️',name:'Peace / V',cat:'gesture',desc:'Index and middle fingers up in a V.'},
+  {emoji:'☝️',name:'One / Look',cat:'gesture',desc:'Index finger raised, others curled in.'},
+  {emoji:'🤟',name:'I Love You',cat:'gesture',desc:'Thumb, index, and pinky extended.'},
+  {emoji:'✊',name:'Letter A / Fist',cat:'letter',desc:'Closed fist with thumb resting on the side.'},
+  {emoji:'👌',name:'OK / Nice',cat:'gesture',desc:'Thumb and index tips touch to form a circle.'},
+  {emoji:'LL',name:'Letter L',cat:'letter',desc:'Index up and thumb straight out (L shape).',display:'L'},
+  {emoji:'🙏',name:'Please / Thank you',cat:'phrase',desc:'Flat hand touches chin and moves forward.'},
+  {emoji:'🫶',name:'Help',cat:'phrase',desc:'Closed fist resting on opposite open palm, lifted up.'},
+  {emoji:'👋',name:'Goodbye',cat:'phrase',desc:'Open palm waving side to side.'}
+];
+function renderSignGuide(filter='all'){
+  const grid=$('signGuideGrid');
+  if(!grid)return;
+  const list=filter==='all'?SIGN_ITEMS:SIGN_ITEMS.filter(x=>x.cat===filter||(filter==='gesture'&&x.cat==='letter'));
+  grid.innerHTML=list.map(x=>`<div class="sign-tile"><span class="emoji">${x.display||x.emoji}</span><strong>${x.name}</strong><small>${x.desc}</small></div>`).join('');
+}
+renderSignGuide('all');
+document.querySelectorAll('[data-sfilter]').forEach(btn=>{
+  btn.onclick=()=>{
+    document.querySelectorAll('[data-sfilter]').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    renderSignGuide(btn.dataset.sfilter);
+  };
+});
+
+// 10. Sign recognising camera (MediaPipe Hands via jsDelivr)
+const MP_HANDS_JS='https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js';
+let mpHands=null, signStream=null, signRaf=null, signProcessing=false;
+let lastSign='', lastSignSpokenAt=0, lastSignLogged='';
+
+function loadScriptOnce(src){
+  return new Promise((res,rej)=>{
+    if(document.querySelector(`script[src="${src}"]`))return res();
+    const s=document.createElement('script');s.src=src;s.crossOrigin='anonymous';
+    s.onload=res;s.onerror=()=>rej(new Error('Could not load '+src));
+    document.head.appendChild(s);
+  });
+}
+
+function classifyHand(lm){
+  // Landmark indices: thumb(1-4), index(5-8), middle(9-12), ring(13-16), pinky(17-20)
+  const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+  const indexUp=lm[8].y<lm[6].y-0.02;
+  const middleUp=lm[12].y<lm[10].y-0.02;
+  const ringUp=lm[16].y<lm[14].y-0.02;
+  const pinkyUp=lm[20].y<lm[18].y-0.02;
+  const thumbUp=lm[4].y<lm[3].y-0.02 && lm[4].y<lm[5].y;
+  const thumbDown=lm[4].y>lm[3].y+0.02 && lm[4].y>lm[5].y;
+  const thumbOut=Math.abs(lm[4].x-lm[5].x)>0.06;
+  const okDist=dist(lm[4],lm[8]);
+
+  if(okDist<0.055 && middleUp && ringUp && pinkyUp) return 'OK';
+  if(thumbOut && indexUp && pinkyUp && !middleUp && !ringUp) return 'I Love You';
+  if(indexUp && middleUp && ringUp && pinkyUp) return 'Hello (Open Palm)';
+  if(indexUp && middleUp && !ringUp && !pinkyUp) return 'Peace / V';
+  if(indexUp && thumbOut && !middleUp && !ringUp && !pinkyUp) return 'Letter L';
+  if(indexUp && !middleUp && !ringUp && !pinkyUp) return 'One / Point';
+  if(thumbUp && !indexUp && !middleUp && !ringUp && !pinkyUp) return 'Thumbs Up (Yes)';
+  if(thumbDown && !indexUp && !middleUp && !ringUp && !pinkyUp) return 'Thumbs Down (No)';
+  if(!indexUp && !middleUp && !ringUp && !pinkyUp) return 'Fist (Letter A)';
+  return 'Hand detected';
+}
+
+function stopSignCamera(){
+  if(signRaf){cancelAnimationFrame(signRaf);signRaf=null}
+  if(signStream){signStream.getTracks().forEach(t=>t.stop());signStream=null}
+  const vid=$('signVideo'),cvs=$('signCanvas');
+  if(vid){vid.srcObject=null;vid.style.display='none'}
+  if(cvs){const ctx=cvs.getContext('2d');ctx&&ctx.clearRect(0,0,cvs.width,cvs.height);cvs.style.display='none'}
+  $('signPlaceholder').style.display='block';
+  $('signStartBtn').disabled=false;
+  $('signStopBtn').disabled=true;
+}
+
+$('signStartBtn').onclick=async()=>{
+  if(!navigator.mediaDevices?.getUserMedia)return setStatus('signStatus','Camera access is not supported.','bad');
+  $('signStartBtn').disabled=true;
+  try{
+    if(!mpHands){
+      setStatus('signStatus','Loading MediaPipe Hands library…','warn');
+      await loadScriptOnce(MP_HANDS_JS);
+      mpHands=new window.Hands({
+        locateFile:file=>`https://cdn.jsdelivr.net/npm/@mediapipe/hands/${file}`
+      });
+      mpHands.setOptions({
+        maxNumHands:1,
+        modelComplexity:1,
+        minDetectionConfidence:0.6,
+        minTrackingConfidence:0.5
+      });
+      mpHands.onResults(results=>{
+        const vid=$('signVideo'),cvs=$('signCanvas');
+        if(!vid||!cvs||!signStream)return;
+        const w=vid.clientWidth||vid.videoWidth,h=vid.clientHeight||vid.videoHeight;
+        if(cvs.width!==w||cvs.height!==h){cvs.width=w;cvs.height=h}
+        const ctx=cvs.getContext('2d');
+        ctx.clearRect(0,0,w,h);
+        if(!results.multiHandLandmarks?.length){
+          $('signResult').innerHTML='Detected sign: <b>No hand detected</b>';
+          return;
+        }
+        const lm=results.multiHandLandmarks[0];
+        // Draw landmarks
+        ctx.fillStyle='#38bdf8';
+        for(const p of lm){
+          ctx.beginPath();ctx.arc(p.x*w,p.y*h,4,0,Math.PI*2);ctx.fill();
+        }
+        const label=classifyHand(lm);
+        lastSign=label;
+        $('signResult').innerHTML=`Detected sign: <b>${label}</b>`;
+        if(label!=='Hand detected'&&label!==lastSignLogged){
+          lastSignLogged=label;
+          const cur=$('signLog').value.trim();
+          $('signLog').value=cur?`${cur}, ${label}`:label;
+        }
+        const now=Date.now();
+        if($('signAutoSpeak').checked&&label!=='Hand detected'&&(now-lastSignSpokenAt>2200)){
+          lastSignSpokenAt=now;
+          speakText(label,null,'signStatus');
+        }
+      });
+    }
+    stopSignCamera();
+    $('signStartBtn').disabled=true;
+    signStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:$('signFacing').value},audio:false});
+    const vid=$('signVideo'),cvs=$('signCanvas');
+    vid.srcObject=signStream;vid.style.display='block';cvs.style.display='block';
+    $('signPlaceholder').style.display='none';
+    await vid.play();
+    $('signStopBtn').disabled=false;
+    $('signSpeakBtn').disabled=false;
+    setStatus('signStatus','Camera live. Show a hand sign clearly in front of the lens.','good');
+
+    const loop=async()=>{
+      if(!signStream)return;
+      if(vid.readyState>=2&&!signProcessing){
+        signProcessing=true;
+        try{await mpHands.send({image:vid})}catch{}
+        signProcessing=false;
+      }
+      signRaf=requestAnimationFrame(loop);
+    };
+    signRaf=requestAnimationFrame(loop);
   }catch(err){
-    stopExprCamera();
-    setStatus('exprStatus','Could not start expression reader: '+(err?.message||String(err)).slice(0,160),'bad');
+    stopSignCamera();
+    setStatus('signStatus','Could not start sign camera: '+(err?.message||String(err)).slice(0,150),'bad');
   }
 };
-
-$('exprStopBtn').onclick=()=>{
-  stopExprCamera();
-  setStatus('exprStatus','Camera stopped.');
+$('signStopBtn').onclick=()=>{stopSignCamera();setStatus('signStatus','Sign camera stopped.')};
+$('signSpeakBtn').onclick=()=>{
+  if(!lastSign||lastSign==='Hand detected')return setStatus('signStatus','Show a supported sign first.','warn');
+  speakText(lastSign,null,'signStatus');
+};
+$('signSpeakLogBtn').onclick=()=>speakText($('signLog').value,null,'signStatus');
+$('signClearLogBtn').onclick=()=>{lastSignLogged='';$('signLog').value='';setStatus('signStatus','Sign log cleared.')};
+$('dlSignLogBtn').onclick=()=>{
+  if(!downloadTxt('accessable-sign-log.txt',$('signLog').value))setStatus('signStatus','Nothing to download yet.','warn');
 };
 
-$('exprSpeakBtn').onclick=()=>{
-  if(!lastTopExpr)return setStatus('exprStatus','No expression detected yet. Look at the camera first.','warn');
-  speakExpression(lastTopExpr,null);
-  setStatus('exprStatus',`Reading expression aloud: ${lastTopExpr}.`,'good');
-};
-
-</script></body></html>
+</script>
+</body>
+</html>
+```[cite: 12]
