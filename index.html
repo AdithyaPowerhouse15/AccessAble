@@ -147,6 +147,16 @@ kbd{background:#f1f5f9;border:1px solid #cbd5e1;border-radius:6px;padding:2px 7p
 .sign-tile small{display:block;font-size:11px;color:var(--muted);margin-top:2px;line-height:1.35}
 .sign-filter-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 
+
+.about-hero{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:24px;box-shadow:0 5px 18px #1b31500a;margin-bottom:16px}
+.about-hero h3{margin:0 0 6px;font-size:22px}
+.about-section{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:20px;box-shadow:0 5px 18px #1b31500a;margin-bottom:16px}
+.about-section h3{margin:0 0 10px;font-size:18px}
+.about-section h4{margin:14px 0 6px;font-size:16px;color:var(--brand)}
+.about-section ul{margin:6px 0 10px;padding-left:20px}
+.about-section li{margin-bottom:5px}
+.about-quote{margin-top:14px;padding:12px 16px;border-left:4px solid var(--brand);background:var(--soft);border-radius:0 10px 10px 0;font-weight:600}
+
 footer{max-width:1120px;margin:0 auto;padding:0 18px 28px;color:var(--muted);font-size:12px}
 @media(max-width:900px){.home-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:720px){.grid,.home-grid,.cb-grid{grid-template-columns:1fr}.card.wide{grid-column:auto}.intro{display:block}.twocol{grid-template-columns:1fr}}
@@ -185,6 +195,7 @@ footer{max-width:1120px;margin:0 auto;padding:0 18px 28px;color:var(--muted);fon
       <button class="tab-btn" role="tab" aria-selected="false" data-tab="vision">Vision &amp; Color</button>
       <button class="tab-btn" role="tab" aria-selected="false" data-tab="camera">Camera Studio</button>
       <button class="tab-btn" role="tab" aria-selected="false" data-tab="sign">Sign Language</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="about">About Me</button>
     </div>
     <div class="profiles" aria-label="Accessibility presets">
       <button class="pill-btn" id="presetLowVision" title="Larger text and higher contrast">Low Vision</button>
@@ -232,6 +243,11 @@ footer{max-width:1120px;margin:0 auto;padding:0 18px 28px;color:var(--muted);fon
         <span class="num">5</span>
         <h4>Sign Language</h4>
         <p>Interactive ASL/ISL reference guide + real-time hand gesture recognition camera with read aloud.</p>
+      </button>
+      <button class="home-card" data-jump="about">
+        <span class="num">6</span>
+        <h4>About Me</h4>
+        <p>Meet Adithya — aerospace &amp; robotics enthusiast, projects, achievements, and contact details.</p>
       </button>
     </div>
 
@@ -545,6 +561,143 @@ footer{max-width:1120px;margin:0 auto;padding:0 18px 28px;color:var(--muted);fon
     </div>
   </section>
 
+  <!-- TAB 6: ABOUT ME -->
+  <section id="tab-about" class="tab-panel" role="tabpanel">
+    <div class="intro">
+      <div><h2>About Me</h2><p>Building Ideas Into Reality.</p></div>
+      <span class="pill">CREATOR PROFILE</span>
+    </div>
+
+    <div class="about-hero">
+      <h3>Building Ideas Into Reality.</h3>
+      <p>Hi! I'm Adithya, a Grade 11 student, aspiring aerospace engineer, and technology enthusiast based in India. I'm deeply interested in the intersection of aerospace engineering, robotics, artificial intelligence, and software development.</p>
+      <p>I enjoy exploring how complex systems work, understanding the engineering principles behind them, and applying that knowledge to build practical solutions. For me, technology is more than just something to study — it's an opportunity to experiment, create, solve problems, and challenge existing limitations.</p>
+      <p style="margin-bottom:0">I'm particularly fascinated by aerospace systems, intelligent machines, autonomous technologies, and the engineering that makes modern innovation possible.</p>
+    </div>
+
+    <div class="about-section">
+      <h3>My Interests &amp; Areas of Exploration</h3>
+      <h4>Aerospace Engineering</h4>
+      <p>Aerospace has always been one of my strongest interests. I'm fascinated by aerodynamics, propulsion, flight mechanics, UAV systems, and the engineering challenges involved in designing efficient flying machines.</p>
+      <p>I enjoy experimenting with aerodynamic concepts and translating theoretical principles into simulations and practical models.</p>
+
+      <h4>Robotics &amp; Mechanical Engineering</h4>
+      <p>I'm interested in the mechanics behind intelligent machines, particularly robotic locomotion, actuation systems, inverse kinematics, and motor design.</p>
+      <p>I enjoy understanding how mechanical and electronic systems interact, and how engineering decisions affect the performance of an entire system.</p>
+
+      <h4>Artificial Intelligence &amp; Software Development</h4>
+      <p>I explore AI and software development as tools for solving real-world problems. My interests include browser-based AI, computer vision, intelligent interfaces, simulation software, and interactive applications.</p>
+      <p style="margin-bottom:0">I enjoy taking an initial concept and developing it into a functional product using technologies such as HTML, CSS, and JavaScript.</p>
+    </div>
+
+    <div class="about-section">
+      <h3>Projects &amp; Engineering Work</h3>
+      <p>I believe the best way to learn engineering is to build. Most of my learning comes from experimenting with ideas, developing prototypes, testing assumptions, and improving what I've created.</p>
+
+      <h4>1. UAV AeroLab Pro — Aerodynamic Simulation</h4>
+      <p>An interactive aerodynamic simulation project designed to explore the performance characteristics of a UAV with a cropped delta-wing configuration.</p>
+      <p>The simulator incorporates parameters such as aircraft mass, air density, wing span, wing area, and aspect ratio to explore aerodynamic behaviour, trim conditions, thrust requirements, and power.</p>
+      <p><b>Focus areas:</b> Aerodynamics, flight mechanics, JavaScript, data visualisation, and simulation.</p>
+
+      <h4>2. Quasi Direct Drive Motor Development</h4>
+      <p>I'm involved in developing a low-cost Quasi Direct Drive (QDD) motor concept in collaboration with the startup Deception.</p>
+      <p>The project explores the possibility of making QDD actuation more accessible for student robotics projects and smaller engineering applications, where commercially available solutions can be prohibitively expensive.</p>
+      <p>My involvement includes software-related development, research, and contributing to the broader prototyping process.</p>
+      <p><b>Focus areas:</b> Robotics, mechanical engineering, motor systems, prototyping, and engineering research.</p>
+
+      <h4>3. AccessAble — AI-Powered Accessibility Platform</h4>
+      <p>AccessAble is an accessibility-focused web application developed for the ATLAS Hackathon.</p>
+      <p>The platform aims to make digital information easier to access through features such as text-to-speech, live captions, image alt-text generation, contrast checking, and simplified writing.</p>
+      <p>It explores how browser-based technologies and AI models can be combined to address everyday accessibility challenges.</p>
+      <p><b>Focus areas:</b> Artificial intelligence, accessibility, computer vision, web development, and human-centred design.</p>
+
+      <h4>4. Robotic Leg — Inverse Kinematics Simulator</h4>
+      <p>A 3-DOF robotic leg simulation developed to explore forward and inverse kinematics.</p>
+      <p>The project focuses on calculating joint configurations for a desired end-effector position and understanding the mathematical relationship between robotic movement and joint geometry.</p>
+      <p><b>Focus areas:</b> Robotics, mathematics, Python, kinematics, and simulation.</p>
+
+      <h4>5. Other Experiments</h4>
+      <p>Apart from my major projects, I enjoy experimenting with smaller software applications, interactive simulations, game development, and engineering concepts.</p>
+      <p style="margin-bottom:0">These experiments help me explore new technologies, improve my programming skills, and develop a better understanding of how ideas translate into working systems.</p>
+    </div>
+
+    <div class="about-section">
+      <h3>Research, Learning &amp; Development</h3>
+      <p>I'm particularly interested in research-oriented learning and opportunities that allow me to work beyond conventional classroom subjects.</p>
+      <p>I've explored projects and initiatives involving aerospace, AI, chemistry, computer science, and robotics. I've also participated in internship-related work, including exposure to multidisciplinary technical problem-solving.</p>
+      <p style="margin-bottom:0">I believe that understanding the theory is only the beginning. The real learning happens when you try to apply it, encounter unexpected problems, and work towards a solution.</p>
+    </div>
+
+    <div class="about-section">
+      <h3>Achievements &amp; Extracurricular Activities</h3>
+      <p>My interests extend beyond engineering and academics. I actively participate in competitions, leadership activities, sports, and collaborative initiatives.</p>
+      <ul>
+        <li><b>Unlock IQ Aryabhatta Mathematics Olympiad:</b> All India Rank 9.</li>
+        <li><b>AMC 10:</b> Scored 97.</li>
+        <li><b>EpisTemia 2025:</b> Best Delegate.</li>
+        <li><b>IIFBM 2026:</b> Best Delegate.</li>
+        <li><b>Cricket:</b> Represented my school at the state level and served as vice-captain of the U-16 and U-19 school teams.</li>
+        <li><b>Student Leadership:</b> Participated in student council activities and sports leadership responsibilities.</li>
+        <li><b>Hackathons &amp; Technology Initiatives:</b> Exploring opportunities to develop and present technology-driven solutions.</li>
+      </ul>
+      <p style="margin-bottom:0">These experiences have helped me develop skills in communication, teamwork, problem-solving, decision-making, and leadership.</p>
+    </div>
+
+    <div class="about-section">
+      <h3>Technical Skills &amp; Tools</h3>
+      <div class="grid">
+        <div>
+          <h4>Programming &amp; Development</h4>
+          <ul>
+            <li>HTML5, CSS3, JavaScript</li>
+            <li>Python</li>
+            <li>Web application development</li>
+            <li>GitHub and deployment workflows</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Engineering &amp; Technical Interests</h4>
+          <ul>
+            <li>Aerodynamics and UAV systems</li>
+            <li>Robotics and inverse kinematics</li>
+            <li>Motor systems and mechanical prototyping</li>
+            <li>Engineering simulations &amp; mathematical modelling</li>
+          </ul>
+        </div>
+      </div>
+      <h4>AI &amp; Emerging Technologies</h4>
+      <ul>
+        <li>Browser-based AI</li>
+        <li>Image recognition and captioning</li>
+        <li>AI-assisted development</li>
+        <li>Interactive data visualisation</li>
+      </ul>
+      <p style="margin-bottom:0">I'm continuously expanding my technical skill set through independent projects and experimentation.</p>
+    </div>
+
+    <div class="about-section">
+      <h3>Beyond Technology</h3>
+      <p>Cricket is an important part of my life. Playing competitively has taught me discipline, teamwork, consistency, and the importance of performing under pressure.</p>
+      <p>I also enjoy participating in debates, conferences, and collaborative activities. My experience in delegate competitions has helped me become more confident in presenting ideas, understanding different perspectives, and communicating effectively.</p>
+      <p style="margin-bottom:0">I believe that engineering requires more than technical knowledge. Creativity, communication, curiosity, and the ability to work with people are equally important.</p>
+    </div>
+
+    <div class="about-section">
+      <h3>My Vision</h3>
+      <p>My long-term ambition is to pursue aerospace engineering and work on technologies that push the boundaries of what is currently possible.</p>
+      <p>I'm especially interested in the future of intelligent aerospace systems, autonomous robotics, advanced propulsion, and accessible engineering technologies.</p>
+      <p>I want to work on problems that demand both theoretical understanding and practical creativity — developing solutions that are not only technically impressive but also useful and meaningful.</p>
+      <p>I'm still at the beginning of my journey, and I see every project, competition, failure, and experiment as an opportunity to improve.</p>
+      <div class="about-quote">I believe in learning by building, improving through experimentation, and turning ambitious ideas into reality.</div>
+    </div>
+
+    <div class="about-section">
+      <h3>Contact</h3>
+      <p style="margin:0"><b>Email:</b> <a href="mailto:adithyaganesh1507@gmail.com">adithyaganesh1507@gmail.com</a></p>
+      <p class="sub" style="margin-top:8px"><i>Curiosity drives the questions. Engineering turns them into possibilities.</i></p>
+    </div>
+  </section>
+
 </main>
 
 <!-- Shortcuts Modal -->
@@ -780,7 +933,7 @@ $('generateAlt').onclick=async()=>{
     const caption=result?.[0]?.generated_text?.trim();
     if(!caption)throw new Error('The model returned no description.');
     $('altText').value=caption.charAt(0).toUpperCase()+caption.slice(1).replace(/[.!?]?$/,'.');
-    setStatus('modelStatus','Description generated. Please review for accuracy.','good');
+    setStatus('modelStatus','Description generated. Please review it for accuracy.','good');
   }catch(err){setStatus('modelStatus','Could not analyse image: '+(err?.message||String(err)).slice(0,150),'bad')}
   finally{URL.revokeObjectURL(url);btn.disabled=false}
 };
