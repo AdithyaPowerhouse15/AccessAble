@@ -164,6 +164,81 @@ footer{max-width:1120px;margin:0 auto;padding:0 18px 28px;color:var(--muted);fon
   <button class="ghost" id="speakTrans">Read translation aloud</button>
 </div>
 </section>
+<section class="card wide">
+<div class="cardhead"><span class="num">07</span><div><h3>Camera speech-to-text &amp; read aloud</h3><p class="sub">Turn on your camera while speaking to capture live captions on screen, edit them, and read them aloud.</p></div></div>
+<p class="sub">Browsers transcribe speech through the microphone rather than directly from video frames; turning on the camera helps visual presenters, sign/speaker demos, or face-to-camera practice alongside speech recognition.</p>
+<div class="twocol">
+  <div>
+    <label for="camLang">Speech language</label>
+    <select id="camLang">
+      <option value="en-US">English (US)</option>
+      <option value="en-GB">English (UK)</option>
+      <option value="en-IN">English (India)</option>
+      <option value="hi-IN">Hindi (India)</option>
+      <option value="te-IN">Telugu (India)</option>
+      <option value="ta-IN">Tamil (India)</option>
+      <option value="es-ES">Spanish</option>
+      <option value="fr-FR">French</option>
+      <option value="de-DE">German</option>
+    </select>
+  </div>
+  <div>
+    <label for="camFacing">Camera source</label>
+    <select id="camFacing">
+      <option value="user">Front camera (user)</option>
+      <option value="environment">Rear camera (environment)</option>
+    </select>
+  </div>
+</div>
+<div style="margin-top:12px;background:#0f172a;border-radius:13px;overflow:hidden;min-height:200px;display:flex;align-items:center;justify-content:center;position:relative">
+  <video id="camVideo" autoplay playsinline muted style="width:100%;max-height:320px;object-fit:cover;display:none"></video>
+  <span id="camPlaceholder" style="color:#cbd5e1;font-size:13px;padding:18px;text-align:center">Camera is off. Click <b>Start camera &amp; captions</b> to begin.</span>
+</div>
+<div class="actions">
+  <button id="camStartBtn">Start camera &amp; captions</button>
+  <button class="secondary" id="camStopBtn" disabled>Stop camera &amp; captions</button>
+  <button class="ghost" id="camSpeakBtn">Read text aloud</button>
+  <button class="ghost" id="camClearBtn">Clear text</button>
+</div>
+<div class="status" id="camStatus" aria-live="polite">Camera and microphone access stay in your browser session.</div>
+<label for="camTranscript">Captured speech text (editable)</label>
+<textarea id="camTranscript" placeholder="Speak while the camera is active, or type text here to read aloud..."></textarea>
+<div class="actions">
+  <button class="secondary" id="camCopyBtn">Copy text</button>
+  <button class="ghost" id="camSendToReadBtn">Send to Read Aloud (01)</button>
+</div>
+</section>
+<section class="card wide">
+<div class="cardhead"><span class="num">08</span><div><h3>Camera expression reader &amp; read aloud</h3><p class="sub">Detect facial expressions from your camera locally in the browser and have them read aloud.</p></div></div>
+<p class="sub">Uses <b>face-api</b> (Tiny Face Detector + Face Expression Net) directly in your browser. No video frames are sent to any server. Wearing glasses or poor lighting may reduce accuracy.</p>
+<div class="twocol">
+  <div>
+    <label for="exprFacing">Camera source</label>
+    <select id="exprFacing">
+      <option value="user">Front camera (user)</option>
+      <option value="environment">Rear camera (environment)</option>
+    </select>
+  </div>
+  <div style="display:flex;align-items:flex-end;padding-bottom:6px">
+    <label style="display:flex;align-items:center;gap:8px;margin:0;cursor:pointer;font-weight:600">
+      <input id="exprAutoSpeak" type="checkbox" style="width:auto;margin:0">
+      Auto-announce when expression changes
+    </label>
+  </div>
+</div>
+<div style="margin-top:12px;background:#0f172a;border-radius:13px;overflow:hidden;min-height:220px;display:flex;align-items:center;justify-content:center;position:relative">
+  <video id="exprVideo" autoplay playsinline muted style="width:100%;max-height:340px;object-fit:contain;display:none"></video>
+  <canvas id="exprCanvas" style="position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;display:none"></canvas>
+  <span id="exprPlaceholder" style="color:#cbd5e1;font-size:13px;padding:18px;text-align:center">Camera is off. Click <b>Load model &amp; start camera</b> to detect expressions.</span>
+</div>
+<div class="actions">
+  <button id="exprStartBtn">Load model &amp; start camera</button>
+  <button class="secondary" id="exprStopBtn" disabled>Stop camera</button>
+  <button class="ghost" id="exprSpeakBtn" disabled>Read expression aloud</button>
+</div>
+<div class="status" id="exprStatus" aria-live="polite">Expression model not loaded. First use downloads ~520 KB of model files.</div>
+<div id="exprResult" style="margin-top:10px;padding:12px 14px;border-radius:12px;background:#f8faff;border:1px solid var(--line);font-size:14px;color:var(--ink)">Detected expression: <b>—</b></div>
+</section>
 </div></main>
 <footer>AccessAble is a prototype. Automated captions, translations, and generated descriptions can make mistakes; always review important information.</footer>
 <script type="module">
@@ -444,6 +519,266 @@ $('clearTrans').onclick=()=>{
   $('transInput').value='';
   $('transOutput').value='';
   setStatus('transStatus','Cleared.');
+};
+
+
+// 07. Camera speech-to-text & read aloud
+let camStream=null;
+let camRecognition=null;
+let camFinalText='';
+const CamSR=window.SpeechRecognition||window.webkitSpeechRecognition;
+
+function stopCameraOnly(){
+  if(camStream){
+    camStream.getTracks().forEach(tr=>tr.stop());
+    camStream=null;
+  }
+  const vid=$('camVideo');
+  if(vid){vid.srcObject=null;vid.style.display='none'}
+  if($('camPlaceholder'))$('camPlaceholder').style.display='block';
+}
+
+if(CamSR){
+  camRecognition=new CamSR();
+  camRecognition.continuous=true;
+  camRecognition.interimResults=true;
+  camRecognition.lang=$('camLang').value;
+  camRecognition.onresult=e=>{
+    let interim='';
+    for(let i=e.resultIndex;i<e.results.length;i++){
+      const chunk=e.results[i][0].transcript;
+      if(e.results[i].isFinal){
+        camFinalText+=chunk.trim()+' ';
+      }else{
+        interim+=chunk;
+      }
+    }
+    $('camTranscript').value=camFinalText+interim;
+  };
+  camRecognition.onerror=e=>{
+    setStatus('camStatus','Speech error: '+e.error,'bad');
+  };
+  camRecognition.onend=()=>{
+    if(!$('camStopBtn').disabled){
+      try{camRecognition.start()}catch{}
+    }
+  };
+}else{
+  setStatus('camStatus','Camera works, but browser speech recognition is not supported here. You can still type and read text aloud.','warn');
+}
+
+$('camLang').onchange=()=>{
+  if(camRecognition)camRecognition.lang=$('camLang').value;
+};
+
+$('camStartBtn').onclick=async()=>{
+  if(!navigator.mediaDevices?.getUserMedia){
+    return setStatus('camStatus','Camera access is not supported in this browser.','bad');
+  }
+  $('camStartBtn').disabled=true;
+  setStatus('camStatus','Requesting camera and microphone access…','warn');
+  try{
+    stopCameraOnly();
+    const facing=$('camFacing').value;
+    camStream=await navigator.mediaDevices.getUserMedia({
+      video:{facingMode:facing},
+      audio:Boolean(camRecognition)
+    });
+    const vid=$('camVideo');
+    vid.srcObject=camStream;
+    vid.style.display='block';
+    if($('camPlaceholder'))$('camPlaceholder').style.display='none';
+
+    if(camRecognition){
+      camFinalText=$('camTranscript').value.trim()?($('camTranscript').value.trim()+' '):'';
+      camRecognition.lang=$('camLang').value;
+      try{camRecognition.start()}catch{}
+    }
+    $('camStopBtn').disabled=false;
+    setStatus('camStatus',camRecognition?'Camera live and listening for speech…':'Camera live (speech recognition unavailable in this browser).','good');
+  }catch(err){
+    stopCameraOnly();
+    $('camStartBtn').disabled=false;
+    setStatus('camStatus','Could not start camera: '+(err?.message||String(err)).slice(0,140),'bad');
+  }
+};
+
+$('camStopBtn').onclick=()=>{
+  $('camStopBtn').disabled=true;
+  try{camRecognition?.stop()}catch{}
+  stopCameraOnly();
+  $('camStartBtn').disabled=false;
+  setStatus('camStatus','Camera and speech capture stopped.');
+};
+
+$('camSpeakBtn').onclick=()=>{
+  const t=$('camTranscript').value.trim();
+  if(!t)return setStatus('camStatus','Add or capture some text first.','warn');
+  if(!('speechSynthesis' in window))return setStatus('camStatus','Read aloud is not supported in this browser.','bad');
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(t);
+  u.lang=$('camLang').value;
+  u.rate=Number($('rateInput')?.value)||1;
+  speechSynthesis.speak(u);
+  setStatus('camStatus','Reading text aloud…','good');
+};
+
+$('camClearBtn').onclick=()=>{
+  camFinalText='';
+  $('camTranscript').value='';
+  setStatus('camStatus','Cleared captured text.');
+};
+
+$('camCopyBtn').onclick=async()=>{
+  if(!$('camTranscript').value.trim())return;
+  try{await navigator.clipboard.writeText($('camTranscript').value);setStatus('camStatus','Text copied.','good')}
+  catch{setStatus('camStatus','Copy unavailable; select and copy manually.','warn')}
+};
+
+$('camSendToReadBtn').onclick=()=>{
+  const t=$('camTranscript').value.trim();
+  if(!t)return setStatus('camStatus','Nothing to send yet.','warn');
+  $('readText').value=t;
+  setStatus('speechStatus','Loaded text from Camera tool.','good');
+  setStatus('camStatus','Sent text to Read Aloud (01).','good');
+};
+
+
+// 08. Camera expression reader & read aloud (using @vladmandic/face-api)
+const FACE_API_SCRIPT='https://cdn.jsdelivr.net/npm/@vladmandic/face-api/dist/face-api.js';
+const FACE_API_MODELS='https://cdn.jsdelivr.net/gh/vladmandic/face-api/model/';
+let faceApiReady=false;
+let exprStream=null;
+let exprTimer=null;
+let lastTopExpr='';
+let lastSpokenExpr='';
+let lastSpokenAt=0;
+
+function loadFaceApiScript(){
+  return new Promise((resolve,reject)=>{
+    if(window.faceapi)return resolve();
+    const s=document.createElement('script');
+    s.src=FACE_API_SCRIPT;
+    s.onload=()=>resolve();
+    s.onerror=()=>reject(new Error('Could not load face-api script from CDN.'));
+    document.head.appendChild(s);
+  });
+}
+
+function speakExpression(label,confPct){
+  if(!('speechSynthesis' in window))return setStatus('exprStatus','Speech synthesis is not supported in this browser.','bad');
+  speechSynthesis.cancel();
+  const text=confPct?`Expression looks ${label}, about ${confPct} percent confident.`:`Expression looks ${label}.`;
+  const u=new SpeechSynthesisUtterance(text);
+  u.rate=Number($('rateInput')?.value)||1;
+  speechSynthesis.speak(u);
+}
+
+function stopExprCamera(){
+  if(exprTimer){clearInterval(exprTimer);exprTimer=null}
+  if(exprStream){exprStream.getTracks().forEach(tr=>tr.stop());exprStream=null}
+  const vid=$('exprVideo'), cvs=$('exprCanvas');
+  if(vid){vid.srcObject=null;vid.style.display='none'}
+  if(cvs){const ctx=cvs.getContext('2d');ctx&&ctx.clearRect(0,0,cvs.width,cvs.height);cvs.style.display='none'}
+  if($('exprPlaceholder'))$('exprPlaceholder').style.display='block';
+  $('exprStartBtn').disabled=false;
+  $('exprStopBtn').disabled=true;
+}
+
+$('exprStartBtn').onclick=async()=>{
+  if(!navigator.mediaDevices?.getUserMedia){
+    return setStatus('exprStatus','Camera access is not supported in this browser.','bad');
+  }
+  $('exprStartBtn').disabled=true;
+  try{
+    if(!faceApiReady){
+      setStatus('exprStatus','Loading expression recognition library…','warn');
+      await loadFaceApiScript();
+      setStatus('exprStatus','Downloading face detection and expression models…','warn');
+      await Promise.all([
+        window.faceapi.nets.tinyFaceDetector.loadFromUri(FACE_API_MODELS),
+        window.faceapi.nets.faceExpressionNet.loadFromUri(FACE_API_MODELS)
+      ]);
+      faceApiReady=true;
+    }
+    stopExprCamera();
+    $('exprStartBtn').disabled=true;
+    setStatus('exprStatus','Requesting camera access…','warn');
+    const facing=$('exprFacing').value;
+    exprStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:facing},audio:false});
+    const vid=$('exprVideo'), cvs=$('exprCanvas');
+    vid.srcObject=exprStream;
+    vid.style.display='block';
+    cvs.style.display='block';
+    if($('exprPlaceholder'))$('exprPlaceholder').style.display='none';
+    await vid.play();
+
+    $('exprStopBtn').disabled=false;
+    $('exprSpeakBtn').disabled=false;
+    setStatus('exprStatus','Camera live. Detecting expressions on your device…','good');
+
+    const opts=new window.faceapi.TinyFaceDetectorOptions({inputSize:224,scoreThreshold:0.45});
+    exprTimer=setInterval(async()=>{
+      if(!exprStream||vid.readyState<2)return;
+      try{
+        const displaySize={width:vid.clientWidth||vid.videoWidth,height:vid.clientHeight||vid.videoHeight};
+        if(cvs.width!==displaySize.width||cvs.height!==displaySize.height){
+          cvs.width=displaySize.width;
+          cvs.height=displaySize.height;
+        }
+        const ctx=cvs.getContext('2d');
+        ctx.clearRect(0,0,cvs.width,cvs.height);
+
+        const det=await window.faceapi.detectSingleFace(vid,opts).withFaceExpressions();
+        if(!det){
+          $('exprResult').innerHTML='Detected expression: <b>No face detected</b>';
+          return;
+        }
+        const resized=window.faceapi.resizeResults(det,displaySize);
+        const box=resized.detection.box;
+        ctx.strokeStyle='#38bdf8';
+        ctx.lineWidth=2.5;
+        ctx.strokeRect(box.x,box.y,box.width,box.height);
+
+        const sorted=Object.entries(det.expressions).sort((a,b)=>b[1]-a[1]);
+        const [topName,topScore]=sorted[0];
+        const pct=Math.round(topScore*100);
+        lastTopExpr=topName;
+
+        ctx.fillStyle='rgba(15,23,42,0.8)';
+        ctx.fillRect(box.x,Math.max(0,box.y-24),Math.max(120,box.width),24);
+        ctx.fillStyle='#ffffff';
+        ctx.font='600 13px system-ui,sans-serif';
+        ctx.fillText(`${topName} (${pct}%)`,box.x+6,Math.max(16,box.y-7));
+
+        const top3=sorted.slice(0,3).map(([k,v])=>`${k}: ${Math.round(v*100)}%`).join(' · ');
+        $('exprResult').innerHTML=`Detected expression: <b style="text-transform:capitalize">${topName}</b> (${pct}%)<br><span style="color:var(--muted);font-size:12px">${top3}</span>`;
+
+        const now=Date.now();
+        if($('exprAutoSpeak').checked&&topScore>=0.6&&topName!==lastSpokenExpr&&(now-lastSpokenAt>2500)){
+          lastSpokenExpr=topName;
+          lastSpokenAt=now;
+          speakExpression(topName,pct);
+        }
+      }catch(err){
+        // Ignore transient frame errors
+      }
+    },350);
+  }catch(err){
+    stopExprCamera();
+    setStatus('exprStatus','Could not start expression reader: '+(err?.message||String(err)).slice(0,160),'bad');
+  }
+};
+
+$('exprStopBtn').onclick=()=>{
+  stopExprCamera();
+  setStatus('exprStatus','Camera stopped.');
+};
+
+$('exprSpeakBtn').onclick=()=>{
+  if(!lastTopExpr)return setStatus('exprStatus','No expression detected yet. Look at the camera first.','warn');
+  speakExpression(lastTopExpr,null);
+  setStatus('exprStatus',`Reading expression aloud: ${lastTopExpr}.`,'good');
 };
 
 </script></body></html>
