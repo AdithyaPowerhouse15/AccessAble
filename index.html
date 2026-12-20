@@ -139,14 +139,12 @@ button:disabled{opacity:.55;cursor:not-allowed}
 .shortcut-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #e2e8f0;font-size:14px}
 kbd{background:#f1f5f9;border:1px solid #cbd5e1;border-radius:6px;padding:2px 7px;font-family:monospace;font-size:12px}
 
-
 .sign-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-top:12px}
 .sign-tile{background:#f8faff;border:1px solid var(--line);border-radius:12px;padding:12px 10px;text-align:center}
 .sign-tile .emoji{font-size:28px;line-height:1.2;display:block;margin-bottom:4px}
 .sign-tile strong{display:block;font-size:14px;color:var(--ink)}
 .sign-tile small{display:block;font-size:11px;color:var(--muted);margin-top:2px;line-height:1.35}
 .sign-filter-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-
 
 .about-hero{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:24px;box-shadow:0 5px 18px #1b31500a;margin-bottom:16px}
 .about-hero h3{margin:0 0 6px;font-size:22px}
@@ -195,6 +193,7 @@ footer{max-width:1120px;margin:0 auto;padding:0 18px 28px;color:var(--muted);fon
       <button class="tab-btn" role="tab" aria-selected="false" data-tab="vision">Vision &amp; Color</button>
       <button class="tab-btn" role="tab" aria-selected="false" data-tab="camera">Camera Studio</button>
       <button class="tab-btn" role="tab" aria-selected="false" data-tab="sign">Sign Language</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="project">About Project</button>
       <button class="tab-btn" role="tab" aria-selected="false" data-tab="about">About Me</button>
     </div>
     <div class="profiles" aria-label="Accessibility presets">
@@ -244,8 +243,13 @@ footer{max-width:1120px;margin:0 auto;padding:0 18px 28px;color:var(--muted);fon
         <h4>Sign Language</h4>
         <p>Interactive ASL/ISL reference guide + real-time hand gesture recognition camera with read aloud.</p>
       </button>
-      <button class="home-card" data-jump="about">
+      <button class="home-card" data-jump="project">
         <span class="num">6</span>
+        <h4>About Project</h4>
+        <p>Learn why AccessAble exists, its TC3 hackathon mission, features, privacy model, and limitations.</p>
+      </button>
+      <button class="home-card" data-jump="about">
+        <span class="num">7</span>
         <h4>About Me</h4>
         <p>Meet Adithya — aerospace &amp; robotics enthusiast, projects, achievements, and contact details.</p>
       </button>
@@ -561,7 +565,49 @@ footer{max-width:1120px;margin:0 auto;padding:0 18px 28px;color:var(--muted);fon
     </div>
   </section>
 
-  <!-- TAB 6: ABOUT ME -->
+  <!-- TAB 6: ABOUT PROJECT -->
+  <section id="tab-project" class="tab-panel" role="tabpanel">
+    <div class="intro">
+      <div><h2>About This Project</h2><p>Why AccessAble exists and what it is built to do.</p></div>
+      <span class="pill">ATLAS HACKATHON • TC3</span>
+    </div>
+
+    <div class="about-hero">
+      <h3>Purpose of AccessAble</h3>
+      <p><b>AccessAble</b> ("To make the Disabled, Able") is a browser-based accessibility toolkit created for the <b>ATLAS Hackathon</b> under problem statement <b>TC3 — Accessible Everything</b> (Technology).</p>
+      <p>Its core purpose is to make digital information easier to read, hear, understand, and communicate across—especially for people with visual, hearing, reading, or language barriers—without requiring accounts, installations, or paid AI APIs.</p>
+    </div>
+
+    <div class="about-section">
+      <h3>Problems It Aims to Address</h3>
+      <ul>
+        <li><b>Reading &amp; comprehension barriers:</b> Dense paragraphs and complex phrasing can slow down reading or make key ideas harder to scan.</li>
+        <li><b>Visual &amp; colour challenges:</b> Low-contrast text, colour-vision deficiencies, and images without descriptions limit access to visual content.</li>
+        <li><b>Hearing &amp; speech barriers:</b> Spoken words in live settings or presentations can be missed without captions or read-aloud options.</li>
+        <li><b>Communication &amp; language gaps:</b> Switching between languages or working with basic sign gestures can create friction in everyday interactions.</li>
+      </ul>
+    </div>
+
+    <div class="about-section">
+      <h3>How the Toolkit Is Organized</h3>
+      <p>Instead of forcing users through a long page, tools are grouped into focused tabs with quick presets in the top bar (<b>Low Vision</b>, <b>Reading Focus</b>, <b>Ruler</b>, <b>Visual Alerts</b>, and <b>Shortcuts</b>):</p>
+      <ul>
+        <li><b>Reading &amp; Speech:</b> Read Aloud (voice &amp; speed controls) and Clear Writing (rule-based text simplification with <code>.txt</code> export).</li>
+        <li><b>Captions &amp; Translate:</b> Live Captions (multi-language speech recognition) connected to a 25+ language Translator.</li>
+        <li><b>Vision &amp; Color:</b> Colour Contrast Checker with Protanopia/Deuteranopia/Tritanopia previews, plus local Image Alt-Text generation.</li>
+        <li><b>Camera Studio:</b> Camera Speech-to-Text and local Facial Expression Reader with read-aloud announcements.</li>
+        <li><b>Sign Language:</b> Filterable starter Sign Language Guide and local hand-landmark gesture recognition camera.</li>
+      </ul>
+    </div>
+
+    <div class="about-section">
+      <h3>Privacy &amp; Prototype Boundaries</h3>
+      <p>No account registration is required. Image alt-text captioning, facial expression detection, and hand-landmark tracking run locally in the browser after downloading model files, while the Translator uses a public translation endpoint and requires an internet connection.</p>
+      <p style="margin-bottom:0"><b>Important note:</b> AccessAble is a prototype. Automated captions, translations, facial expression labels, hand sign detections, and generated image descriptions can make mistakes, so users should always review important information.</p>
+    </div>
+  </section>
+
+  <!-- TAB 7: ABOUT ME -->
   <section id="tab-about" class="tab-panel" role="tabpanel">
     <div class="intro">
       <div><h2>About Me</h2><p>Building Ideas Into Reality.</p></div>
@@ -1304,4 +1350,3 @@ $('dlSignLogBtn').onclick=()=>{
 </script>
 </body>
 </html>
-```[cite: 12]
