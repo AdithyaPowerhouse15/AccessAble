@@ -2,8 +2,8 @@
 
 **Project:** AccessAble — *"To make the Disabled, Able"*\
 **Challenge:** ATLAS Hackathon — TC3 (Accessible Everything)\
-**Repository:** \[Insert GitHub repo URL\]\
-**Live Prototype:** \[Insert GitHub Pages URL\]\
+**Repository:** \https://github.com/AdithyaPowerhouse15/AccessAble\
+**Live Prototype:** \https://adithyapowerhouse15.github.io/AccessAble/\
 **Author:** Adithya Ganesh
 
 ---
